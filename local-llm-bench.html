@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>local-llm-bench: model card · Oliver</title>
+<meta name="description" content="Which local model should I actually use? A benchmark of coding, reasoning and prompt writing on my Mac Studio.">
+<meta property="og:title" content="local-llm-bench: model card · Oliver">
+<meta property="og:description" content="Which local model should I actually use? A benchmark of coding, reasoning and prompt writing on my Mac Studio.">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="./">← All projects</a><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
+<main class="wrap card-page">
+<p class="eyebrow">AI tools · Model card</p>
+<h1>local-llm-bench</h1>
+<p class="lede">Which local model should I actually use? A benchmark of coding, reasoning and prompt writing on my Mac Studio.</p>
+<div class="links"><a class="btn" href="https://github.com/ovbrav/local-llm-bench">Code</a></div>
+<video class="media" src="media/local-llm-bench.mp4" poster="media/local-llm-bench.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of local-llm-bench"></video>
+
+<article class="prose"><h2>At a glance</h2>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td>Score local LLMs on the three jobs I use them for, plus speed</td>
+</tr>
+<tr>
+<td><strong>Suites</strong></td>
+<td>30 hand-written Python tasks with hidden unit tests, 40 seeded logic and math puzzles, 30 prompt-writing ideas scored by <a href="prompttinker.html">PromptTinker</a>'s checker</td>
+</tr>
+<tr>
+<td><strong>Works with</strong></td>
+<td>Any OpenAI-compatible server: LM Studio, Ollama, llama.cpp</td>
+</tr>
+<tr>
+<td><strong>Run on</strong></td>
+<td>Mac Studio (M5 Max, 64 GB), LM Studio, MLX models, 11 December 2026</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table>
+<h2>What it's for</h2>
+<p>Picking a default local model with evidence instead of vibes, and showing how to benchmark honestly
+with small samples.</p>
+<p><strong>Not for:</strong> ranking models in general. It measures my tasks, at temperature 0, in one run.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Model (4-bit)</th>
+<th>Code pass@1</th>
+<th>Reasoning</th>
+<th>Prompt score (/10)</th>
+<th>Tokens/s</th>
+<th>Whole run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gemma 4 E4B</strong></td>
+<td><strong>83%</strong> (25/30)</td>
+<td>98% (39/40)</td>
+<td><strong>6.5</strong></td>
+<td>93.8</td>
+<td><strong>23 min</strong></td>
+</tr>
+<tr>
+<td>Qwen3.8 27B</td>
+<td>73% (22/30)</td>
+<td><strong>100%</strong> (40/40)</td>
+<td>6.2</td>
+<td>31.9</td>
+<td>68 min</td>
+</tr>
+<tr>
+<td>Qwen3.5 2B</td>
+<td>20% (6/30)</td>
+<td>65% (26/40)</td>
+<td>4.9</td>
+<td>309.9</td>
+<td>8 min</td>
+</tr>
+<tr>
+<td>PromptTinker, no model</td>
+<td></td>
+<td></td>
+<td><strong>8.0</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Takeaways.</strong>
+- The small Gemma 4 E4B <strong>matched</strong> the 27B Qwen at about <strong>3x the speed</strong>. Their coding (95% CI 66-93%
+  vs 56-86%) and reasoning intervals overlap, so neither is clearly better at this sample size.
+- All 7 of Qwen 27B's cut-off replies were coding tasks where it was still thinking at 8,192 tokens.
+- <strong>No model beat PromptTinker's rule-based improver</strong> at prompt writing (8.0 with no model).
+- The reasoning puzzles are near the ceiling for the two stronger models, so they can't separate them.</p>
+<h2>Why the numbers are fair</h2>
+<ul>
+<li>The coding tasks are mine, not copied from HumanEval or MBPP, so they can't have been memorized. Every
+  task has a reference solution, and the test suite checks that each reference passes and a stub fails.</li>
+<li>Puzzles are generated from a fixed seed with answer keys computed by code; logic puzzles are checked
+  to have exactly one solution.</li>
+<li>Confidence intervals (Wilson) are shown, and gaps are only called real when they don't overlap much.</li>
+</ul>
+<h2>Known failures and limits</h2>
+<ul>
+<li>30 to 40 items per suite: a 10-point gap can be noise.</li>
+<li>One run at temperature 0, so run-to-run variation isn't measured.</li>
+<li>The prompt score measures structure (role, task, constraints, format), not whether the prompt gets a
+  better answer, and could be gamed with keywords.</li>
+<li>Thinking models that run out of tokens are scored wrong and reported as "cut off"; nothing is retried.</li>
+<li>Two models (Mistral Small 3.2 24B, Gemma 4 26B A4B) failed to load and aren't included.</li>
+<li>Model-written code runs in its own process with a timeout, but not in a real sandbox.</li>
+</ul>
+<h2>Reproduce</h2>
+<p><code>pip install "git+https://github.com/ovbrav/local-llm-bench"</code>, then <code>llmbench demo</code> for an offline
+dry run or <code>llmbench run --all --lms</code> for every model. 74 tests check the harness and the benchmark itself.</p></article>
+</main>
+<footer><div class="wrap">Built and measured by Oliver. Source for this site: <a href="https://github.com/ovbrav/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
+</body>
+</html>

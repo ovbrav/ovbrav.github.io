@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Tracker: model card · Oliver</title>
+<meta name="description" content="A mini counter-drone console that tracks every drone with its own ID and raises zone alerts.">
+<meta property="og:title" content="Drone Tracker: model card · Oliver">
+<meta property="og:description" content="A mini counter-drone console that tracks every drone with its own ID and raises zone alerts.">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="./">← All projects</a><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
+<main class="wrap card-page">
+<p class="eyebrow">Counter-drone stack · Model card</p>
+<h1>Drone Tracker</h1>
+<p class="lede">A mini counter-drone console that tracks every drone with its own ID and raises zone alerts.</p>
+<div class="links"><a class="btn" href="https://github.com/ovbrav/drone-tracker">Code</a></div>
+<video class="media" src="media/drone-tracker.mp4" poster="media/drone-tracker.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-tracker"></video>
+
+<article class="prose"><h2>At a glance</h2>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td>Multi-object tracking of drones in video, with speed, heading and zone alerts</td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td><a href="drone-detector.html">Drone Detector</a> v2 → ByteTrack (Kalman filter + two-stage matching), tuned for small drones → analytics → console renderer</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td>Annotated video plus <code>events.jsonl</code> (alerts), <code>tracks.csv</code> (every box per frame), <code>summary.json</code></td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>33-44 FPS at 640 px, 13 FPS at 1280 px on a 4-core cloud CPU. The tracker itself costs under 1.5 ms per frame</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>AGPL-3.0 (Ultralytics)</td>
+</tr>
+</tbody>
+</table>
+<h2>What it's for</h2>
+<p>Showing how a detector becomes a usable sensor: stable IDs, flight paths, and alerts like ENTER,
+LOITER and APPROACH for restricted and warning zones.</p>
+<p><strong>Not for:</strong> real airspace protection. It inherits every limit of the detector and has only been
+tested on a handful of public clips plus synthetic video.</p>
+<h2>Evaluation</h2>
+<p><strong>ID stability on synthetic ground truth.</strong> Real drone videos with a true ID on every drone in every
+frame are rare, so I built a generator: real drone cut-outs flown over real sky plates, with crossing
+paths, camera pan, noise and JPEG artifacts. 12 test videos, 3,600 frames, 42 drones. Settings were
+tuned on 12 <em>different</em> videos.</p>
+<table>
+<thead>
+<tr>
+<th>Tracker (detector at 1280 px)</th>
+<th>IDF1</th>
+<th>ID switches</th>
+<th>IDs per real drone (ideal 1.0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ByteTrack, default</td>
+<td>58.0%</td>
+<td>72</td>
+<td>2.62</td>
+</tr>
+<tr>
+<td>BoT-SORT, default</td>
+<td>59.0%</td>
+<td>69</td>
+<td>2.52</td>
+</tr>
+<tr>
+<td><strong>ByteTrack, tuned (shipped)</strong></td>
+<td><strong>71.0%</strong></td>
+<td><strong>19</strong></td>
+<td><strong>1.33</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Real footage</strong> (Wikimedia Commons clips):</p>
+<table>
+<thead>
+<tr>
+<th>Clip</th>
+<th>Drones</th>
+<th>IDs given</th>
+<th>Frames tracked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One drone against clouds, handheld</td>
+<td>1</td>
+<td>1</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Four small drones indoors, 1280 px input</td>
+<td>4</td>
+<td>4</td>
+<td>98%</td>
+</tr>
+<tr>
+<td>Same shot at 640 px input</td>
+<td>4</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>No drone, a hawk attacks the camera</td>
+<td>0</td>
+<td>0 false tracks</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<h2>Known failures and limits</h2>
+<ul>
+<li><strong>Detector recall is the ceiling.</strong> On the synthetic test only 63% of drone boxes are found; tracking
+  can't recover a drone the detector never sees.</li>
+<li><strong>Drones seen from above</strong> against forest and fields: 0% found.</li>
+<li><strong>Tiny drones need 1280 px input</strong>, which costs about 3x the compute.</li>
+<li><strong>Zones are in screen space</strong>, so they move if the camera pans.</li>
+<li><strong>Speed in m/s is an estimate</strong> that assumes a 0.35 m drone width. Pixel speed and heading are exact.</li>
+<li>The synthetic benchmark uses 13 drone cut-outs from a few clips, so it says little about drone types it has never seen.</li>
+<li>Speed was measured on a cloud CPU; Mac numbers are not measured yet.</li>
+</ul>
+<h2>License and responsible use</h2>
+<p>AGPL-3.0, inherited from Ultralytics YOLO. Videos from Wikimedia Commons under CC BY 3.0, CC BY-SA 3.0
+and public domain, credited per file in <a href="https://github.com/ovbrav/drone-tracker/blob/main/CREDITS.md">CREDITS.md</a>.
+Clips are downloaded by a script, not stored in the repo.</p>
+<h2>Reproduce</h2>
+<p>Commands are in the <a href="https://github.com/ovbrav/drone-tracker">README</a>. 24 tests run in CI.</p></article>
+</main>
+<footer><div class="wrap">Built and measured by Oliver. Source for this site: <a href="https://github.com/ovbrav/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
+</body>
+</html>
