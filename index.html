@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oliver · AI and counter-drone projects</title>
+<meta name="description" content="Machine-learning projects with honest model cards: drone detection, tracking, acoustic sensing, local LLMs.">
+<meta property="og:title" content="Oliver · AI and counter-drone projects">
+<meta property="og:description" content="Machine-learning projects with honest model cards: drone detection, tracking, acoustic sensing, local LLMs.">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<h1>AI and counter-drone projects, measured honestly.</h1>
+<p class="lede">I'm Oliver, a student building machine-learning projects end to end: data, training on my own Mac Studio,
+evaluation on held-out data, and demos you can run in a browser. Each project has a model card that says what it does,
+how it was tested, and where it fails.</p>
+<div class="links"><a class="btn primary" href="#projects">See the projects</a><a class="btn" href="https://github.com/ovbrav">GitHub profile</a></div>
+</section>
+<div class="stack" aria-label="How the counter-drone projects connect">
+<div class="node"><a href="drone-synth.html">Synthetic data</a><small>Blender renders</small></div><span class="arrow">→</span>
+<div class="node"><a href="drone-detector.html">Camera detector</a><small>YOLO, in browser</small></div><span class="arrow">→</span>
+<div class="node"><a href="drone-tracker.html">Tracker + alerts</a><small>IDs, zones, events</small></div><span class="arrow">←</span>
+<div class="node"><a href="drone-audio.html">Microphone detector</a><small>CNN, in browser</small></div>
+<div class="node wide"><a href="drone-ops-assistant.html">Ops assistant</a><small>Local LLM answers FAA rule questions about the flight, with citations</small></div>
+</div>
+<div id="projects"><h2>Counter-drone stack</h2><p class="shelf-intro">Five projects that fit together: a camera detector, a tracker that turns detections into alerts, a microphone detector, synthetic training data, and a local assistant for FAA rules.</p><div class="grid"><section class="tile">
+<a href="drone-detector.html" class="tile-media"><video class="thumb" src="media/drone-detector.mp4" poster="media/drone-detector.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-detector"></video></a>
+<div class="tile-body">
+<h3><a href="drone-detector.html">Drone Detector</a></h3>
+<p>A small YOLO model that finds drones in photos and video, running in the browser.</p>
+<div class="stats"><div class="stat"><b>4.5%</b><span>false alarms on drone-free photos, down from 69%</span></div><div class="stat"><b>92.8%</b><span>recall on 8,349 held-out images</span></div></div>
+<div class="links"><a class="btn primary" href="drone-detector.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-detector">Code</a><a class="btn" href="https://huggingface.co/spaces/ovbrav/drone-detector">Live demo</a></div>
+</div>
+</section><section class="tile">
+<a href="drone-tracker.html" class="tile-media"><video class="thumb" src="media/drone-tracker.mp4" poster="media/drone-tracker.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-tracker"></video></a>
+<div class="tile-body">
+<h3><a href="drone-tracker.html">Drone Tracker</a></h3>
+<p>A mini counter-drone console that tracks every drone with its own ID and raises zone alerts.</p>
+<div class="stats"><div class="stat"><b>19</b><span>ID switches, down from 72 after tuning</span></div><div class="stat"><b>0</b><span>false tracks on a no-drone clip</span></div></div>
+<div class="links"><a class="btn primary" href="drone-tracker.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-tracker">Code</a></div>
+</div>
+</section><section class="tile">
+<a href="drone-audio.html" class="tile-media"><video class="thumb" src="media/drone-audio.mp4" poster="media/drone-audio.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-audio"></video></a>
+<div class="tile-body">
+<h3><a href="drone-audio.html">Acoustic Drone Detector</a></h3>
+<p>A 120k-parameter CNN that hears drones in one-second audio clips, running in the browser.</p>
+<div class="stats"><div class="stat"><b>90%</b><span>of drones heard at equal noise, vs 24% baseline</span></div><div class="stat"><b>0.7%</b><span>false alarms on site background</span></div></div>
+<div class="links"><a class="btn primary" href="drone-audio.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-audio">Code</a><a class="btn" href="https://huggingface.co/spaces/ovbrav/drone-audio">Live demo</a></div>
+</div>
+</section><section class="tile">
+<a href="drone-ops-assistant.html" class="tile-media"><video class="thumb" src="media/drone-ops-assistant.mp4" poster="media/drone-ops-assistant.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-ops-assistant"></video></a>
+<div class="tile-body">
+<h3><a href="drone-ops-assistant.html">Drone Ops Assistant</a></h3>
+<p>A fully local RAG assistant that answers FAA drone-rule questions with a citation for every claim.</p>
+<div class="stats"><div class="stat"><b>26% → 95%</b><span>correct with retrieval, same local model</span></div><div class="stat"><b>0</b><span>cloud calls</span></div></div>
+<div class="links"><a class="btn primary" href="drone-ops-assistant.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-ops-assistant">Code</a></div>
+</div>
+</section><section class="tile">
+<a href="drone-synth.html" class="tile-media"><img class="thumb" src="media/drone-synth.jpg" alt="Sample output of drone-synth" loading="lazy"></a>
+<div class="tile-body">
+<h3><a href="drone-synth.html">drone-synth</a></h3>
+<p>A Blender pipeline that renders labeled synthetic drone images, and an honest test of whether they help.</p>
+<div class="stats"><div class="stat"><b>21% → 11%</b><span>false alarms with synthetic data, when real data is scarce</span></div><div class="stat"><b>0</b><span>measurable gain with plenty of real data</span></div></div>
+<div class="links"><a class="btn primary" href="drone-synth.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-synth">Code</a></div>
+</div>
+</section></div><h2>AI tools</h2><p class="shelf-intro">Tools for working with language models, including a benchmark that picks which local model I actually use.</p><div class="grid"><section class="tile">
+<a href="local-llm-bench.html" class="tile-media"><video class="thumb" src="media/local-llm-bench.mp4" poster="media/local-llm-bench.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of local-llm-bench"></video></a>
+<div class="tile-body">
+<h3><a href="local-llm-bench.html">local-llm-bench</a></h3>
+<p>Which local model should I actually use? A benchmark of coding, reasoning and prompt writing on my Mac Studio.</p>
+<div class="stats"><div class="stat"><b>3x</b><span>faster: Gemma 4 E4B matched Qwen 27B</span></div><div class="stat"><b>100</b><span>graded items across 3 suites</span></div></div>
+<div class="links"><a class="btn primary" href="local-llm-bench.html">Model card</a><a class="btn" href="https://github.com/ovbrav/local-llm-bench">Code</a></div>
+</div>
+</section><section class="tile">
+<a href="prompttinker.html" class="tile-media"><video class="thumb" src="media/prompttinker.mp4" poster="media/prompttinker.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of prompttinker"></video></a>
+<div class="tile-body">
+<h3><a href="prompttinker.html">PromptTinker</a></h3>
+<p>Turns rough ideas into strong prompts, offline, with zero dependencies. Try it in the browser.</p>
+<div class="stats"><div class="stat"><b>2.3 → 8.0</b><span>prompt score on held-out ideas</span></div><div class="stat"><b>0</b><span>dependencies</span></div></div>
+<div class="links"><a class="btn primary" href="prompttinker.html">Model card</a><a class="btn" href="https://github.com/ovbrav/prompttinker">Code</a><a class="btn" href="https://ovbrav.github.io/prompttinker/">Live demo</a></div>
+</div>
+</section></div></div>
+<section class="principles"><h2>How I measure</h2><ul><li><b>Held-out tests.</b> Every headline number is on data that was never used for training or for choosing settings. Where I broke that rule, the card says so.</li><li><b>Controls.</b> A fair control run turned a would-be &quot;synthetic data works&quot; into an honest finding, and became a better detector.</li><li><b>Failure analysis.</b> Each card lists what the model gets wrong, with examples, not only what it gets right.</li><li><b>License honesty.</b> Ultralytics YOLO is AGPL-3.0 and ESC-50 is non-commercial. The cards say what that means for reuse.</li><li><b>Local first.</b> Training, benchmarks and the LLM assistant run on my own Mac Studio, not paid cloud GPUs.</li></ul></section>
+</main>
+<footer><div class="wrap">Built and measured by Oliver. Source for this site: <a href="https://github.com/ovbrav/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
+</body>
+</html>

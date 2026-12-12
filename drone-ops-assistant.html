@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Ops Assistant: model card · Oliver</title>
+<meta name="description" content="A fully local RAG assistant that answers FAA drone-rule questions with a citation for every claim.">
+<meta property="og:title" content="Drone Ops Assistant: model card · Oliver">
+<meta property="og:description" content="A fully local RAG assistant that answers FAA drone-rule questions with a citation for every claim.">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="./">← All projects</a><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
+<main class="wrap card-page">
+<p class="eyebrow">Counter-drone stack · Model card</p>
+<h1>Drone Ops Assistant</h1>
+<p class="lede">A fully local RAG assistant that answers FAA drone-rule questions with a citation for every claim.</p>
+<div class="links"><a class="btn" href="https://github.com/ovbrav/drone-ops-assistant">Code</a></div>
+<video class="media" src="media/drone-ops-assistant.mp4" poster="media/drone-ops-assistant.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-ops-assistant"></video>
+
+<article class="prose"><h2>At a glance</h2>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td>Question answering over FAA drone rules and my project docs, plus a GO / NO-GO preflight check</td>
+</tr>
+<tr>
+<td><strong>Models</strong></td>
+<td>Qwen3.8 27B (4-bit, MLX) for answers, nomic-embed v1.5 for search, both in LM Studio</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>Hybrid: BM25 keyword search + embeddings, merged with reciprocal rank fusion, top 6 chunks</td>
+</tr>
+<tr>
+<td><strong>Runs on</strong></td>
+<td>My Mac Studio (M5 Max, 64 GB). No cloud API; nothing leaves the machine</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>First token 1.5 s, 32 tokens/s, 13 s median per answer</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>Code MIT. Regulation text is public domain</td>
+</tr>
+</tbody>
+</table>
+<h2>What it's for</h2>
+<p>Looking up Part 107 and Remote ID rules in plain English with the exact section cited, and checking
+a planned flight against those rules. The preflight checker is plain code, one if-statement per rule,
+so the GO / NO-GO never depends on the LLM.</p>
+<p><strong>Not for:</strong> legal advice. It only knows the text it was given: no live TFRs, local laws, LAANC grids,
+advisory circulars or Part 108.</p>
+<h2>Sources</h2>
+<p>14 CFR Part 107 (60 sections) and Part 89 (35 sections) from the official eCFR API as of 2026-12-09,
+49 U.S.C. 44809, and the READMEs of my four drone projects.</p>
+<h2>Evaluation</h2>
+<p>82 questions I wrote: 57 about the rules, 15 about my projects, 10 that the sources <strong>can't</strong> answer
+(the right reply is "Not in my sources."). 17 are a dev split for choosing settings; 65 are a test
+split that is only scored. Answers are graded with regexes for the required facts, so scoring is
+repeatable and needs no second LLM.</p>
+<table>
+<thead>
+<tr>
+<th>Test set, 65 questions</th>
+<th>Correct</th>
+<th>Correct + cites the right rule</th>
+<th>Refuses when it should</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same model, no retrieval</td>
+<td>26.3%</td>
+<td>0.0%</td>
+<td>62.5%</td>
+</tr>
+<tr>
+<td>Keyword search only</td>
+<td>80.7%</td>
+<td>80.7%</td>
+<td>87.5%</td>
+</tr>
+<tr>
+<td>Embedding search only</td>
+<td>96.5%</td>
+<td>94.7%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>Hybrid search, v2 (shipped)</strong></td>
+<td><strong>94.7%</strong></td>
+<td><strong>93.0%</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>Hybrid search, v1 (blind result)</td>
+<td>77.2%</td>
+<td>75.4%</td>
+<td>87.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Read this caveat.</strong> v1 is the fully blind result. Two thirds of its misses were the model thinking
+until it ran out of its 1,024-token budget. For v2 I picked thinking off and a 3,072-token budget using
+only the dev questions, but I had already read v1's test answers, so v2's 95% is not fully blind.</p>
+<p>Embedding search alone edges out hybrid on this test set by one question. Hybrid stays the default
+because it was chosen on dev before any test run.</p>
+<h2>Known failures and limits</h2>
+<ul>
+<li>v2 misses 4 of 65 test questions, all search misses: the right section ranked 7th to 10th, outside
+  the top 6.</li>
+<li>82 questions written by me is a small set, so differences of a few points are noise.</li>
+<li>Regex grading can be too strict or too loose; failures are listed rather than hand-fixed.</li>
+<li>Part 48 (registration) isn't in the sources yet.</li>
+<li>Tested only with the 4-bit model; the 8-bit model didn't fit next to another server.</li>
+</ul>
+<h2>License and responsible use</h2>
+<p>Code MIT. Federal regulations and statutes are US government works in the public domain.</p>
+<h2>Reproduce</h2>
+<p>Needs LM Studio with a chat model and an embedding model. Commands are in the
+<a href="https://github.com/ovbrav/drone-ops-assistant#run-it">README</a>.</p></article>
+</main>
+<footer><div class="wrap">Built and measured by Oliver. Source for this site: <a href="https://github.com/ovbrav/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
+</body>
+</html>
