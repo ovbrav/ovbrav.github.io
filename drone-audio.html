@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acoustic Drone Detector: model card · Oliver</title>
+<meta name="description" content="A 120k-parameter CNN that hears drones in one-second audio clips, running in the browser.">
+<meta property="og:title" content="Acoustic Drone Detector: model card · Oliver">
+<meta property="og:description" content="A 120k-parameter CNN that hears drones in one-second audio clips, running in the browser.">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="./">← All projects</a><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
+<main class="wrap card-page">
+<p class="eyebrow">Counter-drone stack · Model card</p>
+<h1>Acoustic Drone Detector</h1>
+<p class="lede">A 120k-parameter CNN that hears drones in one-second audio clips, running in the browser.</p>
+<div class="links"><a class="btn" href="https://github.com/ovbrav/drone-audio">Code</a><a class="btn" href="https://huggingface.co/spaces/ovbrav/drone-audio">Live demo</a></div>
+<video class="media" src="media/drone-audio.mp4" poster="media/drone-audio.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-audio"></video>
+
+<article class="prose"><h2>At a glance</h2>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td>Binary audio classification: is a drone flying nearby?</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>Small CNN, about 120k parameters, on 64-band log-mel spectrograms of 1 s windows at 16 kHz, loudness-normalised. Shipped version: v2</td>
+</tr>
+<tr>
+<td><strong>Runs on</strong></td>
+<td>Browser (ONNX Runtime Web, with the audio features re-implemented in JavaScript and checked against Python) and CPU</td>
+</tr>
+<tr>
+<td><strong>Trained on</strong></td>
+<td>Mac Studio. The whole pipeline runs in about 6 minutes</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>Code MIT. See the data note below for the weights</td>
+</tr>
+</tbody>
+</table>
+<h2>What it's for</h2>
+<p>The "ears" of a small counter-drone sensing stack, next to the camera-based
+<a href="drone-detector.html">Drone Detector</a> and <a href="drone-tracker.html">Drone Tracker</a>. The repo includes a
+note on how microphone and camera alerts could be fused.</p>
+<p><strong>Not for:</strong> unattended alarms. One microphone gives no direction or range, and false alarms are
+still too frequent without a second sensor.</p>
+<h2>Data</h2>
+<ul>
+<li><strong>Drones and site background:</strong> ITU ARIS Lab Acoustic Drone Dataset (Zenodo, CC BY 4.0), real
+  outdoor flights from 5 m to about 2 km. Split by the dataset's own interval-disjoint splits, so
+  whole flights are kept apart, and a test checks that no recording appears in two splits.</li>
+<li><strong>Hard negatives:</strong> ESC-50, 50 everyday sound classes (CC BY-NC 3.0), used for training and testing,
+  not redistributed.</li>
+<li><strong>Deliberately not used:</strong> the popular "DroneAudioDataset", because its license forbids defense and
+  security use.</li>
+</ul>
+<h2>Evaluation (held-out)</h2>
+<p>674 one-second windows from 10 unseen drone flights, 150 windows of unseen site background, and
+3,232 windows of ESC-50 fold 5.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Drone recall</th>
+<th>Precision</th>
+<th>False alarms, everyday sounds</th>
+<th>False alarms, site background</th>
+<th>Recall at 0 dB SNR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline (logistic regression)</td>
+<td>96.9%</td>
+<td>96.3%</td>
+<td>0.5%</td>
+<td>5.3%</td>
+<td>24.3%</td>
+</tr>
+<tr>
+<td>CNN v1</td>
+<td>100.0%</td>
+<td>94.7%</td>
+<td>1.1%</td>
+<td>2.7%</td>
+<td>86.2%</td>
+</tr>
+<tr>
+<td><strong>CNN v2 (shipped)</strong></td>
+<td><strong>100.0%</strong></td>
+<td><strong>90.2%</strong></td>
+<td><strong>2.2%</strong></td>
+<td><strong>0.7%</strong></td>
+<td><strong>89.9%</strong></td>
+</tr>
+<tr>
+<td>v2, 3 seeds (mean ± sd)</td>
+<td>100.0 ± 0.1%</td>
+<td>91.5 ± 1.9%</td>
+<td>1.9 ± 0.4%</td>
+<td>0.9 ± 0.8%</td>
+<td>84.7 ± 4.0%</td>
+</tr>
+</tbody>
+</table>
+<p>The CNN's advantage is noise: with the drone as loud as the background noise, it still finds 90% of
+drone seconds against the baseline's 24%.</p>
+<p><strong>The bug the demo caught.</strong> v1 had partly learned "loud = drone": played 20 dB louder, the quiet site
+background triggered it 77% of the time. The test set didn't show this because it was all recorded at
+one volume. v2 normalises loudness first (1.3% at +20 dB), and a loudness check is now part of the
+evaluation. The trade-off: slightly more false alarms on everyday sounds (2.2% vs 1.1%).</p>
+<h2>Known failures and limits</h2>
+<ul>
+<li>Worst false alarms: sea waves (12.5% of windows), car horns, mouse clicks, keyboard typing and
+  engines (about 10% each).</li>
+<li><strong>One recording session, one site, one microphone.</strong> Results on other hardware and places are
+  unknown.</li>
+<li><strong>The noise test is synthetic</strong>: drones mixed with recorded sounds, not recorded in real noisy scenes.</li>
+<li>Precision depends on the test mix. Where drones are rare, false alarms per hour matter more.</li>
+<li>Presence only: no direction, range or drone type.</li>
+</ul>
+<h2>License and responsible use</h2>
+<p>Code MIT. The model was trained partly on ESC-50, which is licensed for <strong>non-commercial</strong> use, so
+the released weights should be treated as non-commercial too. A commercial version would need to be
+retrained without ESC-50.</p>
+<h2>Reproduce</h2>
+<p><code>bash scripts/run_all.sh</code> runs data prep, training, evaluation, the summary, the demo build and tests.
+Details in the <a href="https://github.com/ovbrav/drone-audio">README</a>.</p></article>
+</main>
+<footer><div class="wrap">Built and measured by Oliver. Source for this site: <a href="https://github.com/ovbrav/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
+</body>
+</html>
