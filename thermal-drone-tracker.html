@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal Counter-Drone Tracker: model card · Oliver</title>
+<meta name="description" content="Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.">
+<meta property="og:title" content="Thermal Counter-Drone Tracker: model card · Oliver">
+<meta property="og:description" content="Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="./">← All projects</a><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
+<main class="wrap card-page">
+<p class="eyebrow">Counter-drone stack · Model card</p>
+<h1>Thermal Counter-Drone Tracker</h1>
+<p class="lede">Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.</p>
+<div class="links"><a class="btn" href="https://github.com/ovbrav/thermal-drone-tracker">Code</a></div>
+<video class="media" src="media/thermal-drone-tracker.mp4" poster="media/thermal-drone-tracker.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of thermal-drone-tracker"></video>
+
+<article class="prose"><h2>At a glance</h2>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td>Single-object tracking of small drones in thermal infrared video, including reporting when the drone is out of view</td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>RF-DETR Large detector fine-tuned on Anti-UAV410 → tracker with a presence score and camera-motion compensation, tuned on the validation set only</td>
+</tr>
+<tr>
+<td><strong>Metric</strong></td>
+<td>Mean state accuracy (mSA): box overlap when the drone is visible, credit for saying "absent" when it isn't</td>
+</tr>
+<tr>
+<td><strong>Trained on</strong></td>
+<td>One Mac Studio (Apple GPU)</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>Code MIT. Datasets are for academic research only</td>
+</tr>
+</tbody>
+</table>
+<h2>Evaluation</h2>
+<table>
+<thead>
+<tr>
+<th>Test set</th>
+<th>This project</th>
+<th>Published baseline, re-scored with the official code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anti-UAV410 test</strong> (120 videos)</td>
+<td><strong>71.02 mSA</strong></td>
+<td>SiamDT 68.19 (67.69 in its paper)</td>
+</tr>
+<tr>
+<td><strong>CST Anti-UAV test</strong> (60 videos), zero-shot</td>
+<td><strong>43.07 mSA</strong></td>
+<td>GlobalTrack 35.92, SiamDT 35.84, both trained on CST</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Both numbers come from the official toolkits' own scoring code; the test set was run once, with
+  settings frozen on validation.</li>
+<li>Ahead of SiamDT on all 10 Anti-UAV410 attributes, most on occlusion (+11.5) and background clutter (+7.2).</li>
+<li>A literature search (not exhaustive) found published Anti-UAV410 results up to 69.18 (MCATrack,
+  ICCV 2025). Claim: above the best published result found, not "state of the art".</li>
+<li>Zero-shot on CST: the detector never saw a CST frame and nothing was tuned on CST.</li>
+</ul>
+<h2>Known failures and limits</h2>
+<ul>
+<li>The biggest losses are detector misses: 6,624 test frames where the drone was visible but reported
+  absent, and 6,081 with the box on clutter.</li>
+<li>When the drone is really gone, a box is still drawn on 313 of every 1,000 such frames. A fix tried on
+  validation did not help, so the test was not re-run.</li>
+<li>Fast motion is the weakest case on CST (39.0 mSA).</li>
+</ul>
+<h2>Reproduce</h2>
+<p><code>scripts/download.sh</code>, then the run queue in the <a href="https://github.com/ovbrav/thermal-drone-tracker">README</a>.</p></article>
+</main>
+<footer><div class="wrap">Built and measured by Oliver. Source for this site: <a href="https://github.com/ovbrav/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
+</body>
+</html>
