@@ -29,13 +29,14 @@ are keyed to map positions rather than track ids, and no drone is ever given a m
 | Test | Person AP50 [95% interval, whole flights resampled] |
 |---|---|
 | **HIT-UAV, whole capture days held out** (3 folds pooled, the honest headline) | **0.842 [0.785, 0.880]**; per fold 0.937 / 0.769 / 0.575 |
-| HIT-UAV official split (*optimistic*: test shares flights with training) | 0.951 [0.920, 0.965]; published YOLOv8-s 0.937 |
-| **Real SAR missions, never trained on** (AIResQ, 1,988 frames) | **0.449 [0.350, 0.633]** |
-| Forest, snow and night, never trained on (WiSARD, 4,833 frames) | 0.362 [0.253, 0.487] |
+| HIT-UAV official split (*optimistic*: test shares flights with training) | 0.951 [0.920, 0.965]; published YOLOv8-s 0.937 (both trained on HIT-UAV only) |
+| **Real SAR missions, never trained on** (AIResQ, 1,988 frames) | **0.449 [0.350, 0.633]** with 320 px tiles; 0.310 on whole frames |
+| Forest, snow and night, never trained on (WiSARD, 4,833 frames) | 0.362 [0.253, 0.487] with tiles; 0.427 on whole frames (a stress test: no published baseline) |
 
 The rescue-footage numbers come from one scoring run, with tile size, model and thresholds written
-down in the repo before it ran. Detectors trained on HIT-UAV scored 0.12 to 0.22 on AIResQ in its
-own paper; trained on AIResQ itself, 0.55.
+down in the repo before it ran. The AIResQ paper scores whole frames resized to 640x512, so the
+whole-frame 0.310 is the comparable number: detectors trained on HIT-UAV scored 0.12 to 0.22 there,
+and detectors trained on AIResQ itself 0.55.
 
 ## A negative result, reported
 

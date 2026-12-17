@@ -21,14 +21,17 @@ shelf: Counter-drone stack
 | Test set | This project | Published baseline, re-scored with the official code |
 |---|---|---|
 | **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 in its paper) |
-| **CST Anti-UAV test** (60 videos), zero-shot | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84, both trained on CST |
+| **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only |
 
 - Both numbers come from the official toolkits' own scoring code; the test set was run once, with
   settings frozen on validation.
-- Ahead of SiamDT on all 10 Anti-UAV410 attributes, most on occlusion (+11.5) and background clutter (+7.2).
-- A literature search (not exhaustive) found published Anti-UAV410 results up to 69.18 (MCATrack,
-  ICCV 2025). Claim: above the best published result found, not "state of the art".
-- Zero-shot on CST: the detector never saw a CST frame and nothing was tuned on CST.
+- Ahead of SiamDT on all 10 Anti-UAV410 attributes (newer trackers don't publish per-attribute results), most on occlusion (+11.5) and background clutter (+7.2).
+- A literature search (not exhaustive) found published Anti-UAV410 state accuracy up to 69.18
+  (MCATrack, ICCV 2025; also DAFTrack 69.1, DLST 68.81). Claim: 1.84 above the best published result
+  found, not "state of the art". mSA is the toolkit's SA, averaged over sequences.
+- CST with no CST training: trained only on the Anti-UAV410 train split, the detector never saw a CST
+  frame and nothing was tuned on CST. The fairest comparison is the CST paper's own trackers trained on
+  Anti-UAV410 only (30.95 and 30.96).
 
 ## Known failures and limits
 

@@ -32,7 +32,7 @@ how it was tested, and where it fails.</p>
 <div class="tile-body">
 <h3><a href="aerial-awareness.html">Aerial Awareness: Thermal Search and Rescue</a></h3>
 <p>Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.</p>
-<div class="stats"><div class="stat"><b>0.84</b><span>person AP50 with whole capture days held out</span></div><div class="stat"><b>0.45</b><span>on real rescue footage it never trained on</span></div></div>
+<div class="stats"><div class="stat"><b>0.84</b><span>person AP50 with whole capture days held out</span></div><div class="stat"><b>0.31</b><span>on real rescue footage it never trained on (0.45 tiled)</span></div></div>
 <div class="links"><a class="btn primary" href="aerial-awareness.html">Model card</a><a class="btn" href="https://github.com/ovbrav/aerial-awareness">Code</a></div>
 </div>
 </section></div><h2>Counter-drone stack</h2><p class="shelf-intro">Projects that fit together: a thermal tracker for tiny drones, a camera detector, a tracker that turns detections into alerts, a microphone detector, synthetic training data, and a local assistant for FAA rules.</p><div class="grid"><section class="tile">
@@ -40,7 +40,7 @@ how it was tested, and where it fails.</p>
 <div class="tile-body">
 <h3><a href="thermal-drone-tracker.html">Thermal Counter-Drone Tracker</a></h3>
 <p>Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.</p>
-<div class="stats"><div class="stat"><b>71.0</b><span>mSA on Anti-UAV410, vs 68.2 for SiamDT</span></div><div class="stat"><b>43.1</b><span>mSA zero-shot on CST, vs 35.9 trained on it</span></div></div>
+<div class="stats"><div class="stat"><b>71.0</b><span>mSA on Anti-UAV410, vs 68.2 for SiamDT</span></div><div class="stat"><b>43.1</b><span>mSA on CST, never trained on it; vs 35.9 for trackers trained on it</span></div></div>
 <div class="links"><a class="btn primary" href="thermal-drone-tracker.html">Model card</a><a class="btn" href="https://github.com/ovbrav/thermal-drone-tracker">Code</a></div>
 </div>
 </section><section class="tile">
