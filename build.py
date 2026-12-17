@@ -13,10 +13,29 @@ ROOT = Path(__file__).resolve().parent
 NAME = "Oliver"
 GITHUB = "https://github.com/ovbrav"
 
-# Order and headline numbers on the home page. Every number comes from the model card.
+# Flagships lead the home page with big feature cards. Every number comes from the model card.
+FEATURED = [
+    ("aerial-awareness", "Thermal search and rescue", [
+        ("0.84", "person AP50 with whole capture days held out (3 folds pooled)"),
+        ("0.31", "on real rescue footage it never trained on; 0.45 with zoomed tiles"),
+        ("0.95", "on the official HIT-UAV split (optimistic: shared flights), vs 0.94 published"),
+    ]),
+    ("thermal-drone-tracker", "Counter-drone tracking", [
+        ("71.02", "mSA on Anti-UAV410, above the best published result found (69.18)"),
+        ("10 / 10", "Anti-UAV410 attributes ahead of SiamDT, re-scored from released results"),
+        ("43.07", "mSA on CST, trained only on Anti-UAV410 (comparable trackers: about 31)"),
+    ]),
+]
+
+# Work in progress: shown without a link or numbers until results are final.
+IN_PROGRESS = [
+    ("Prompt-injection defense for local AI agents",
+     "A layered guard (tool allowlist, a local model screening tool outputs, provenance checks on risky actions) "
+     "tested on the AgentDojo benchmark with local models only. Held-out results and adaptive attacks are running now."),
+]
+
+# Smaller tiles below the flagships.
 PROJECTS = [
-    ("aerial-awareness", [("0.84", "person AP50 with whole capture days held out"), ("0.31", "on real rescue footage it never trained on (0.45 tiled)")]),
-    ("thermal-drone-tracker", [("71.0", "mSA on Anti-UAV410, vs 68.2 for SiamDT"), ("43.1", "mSA on CST, never trained on it; vs 35.9 for trackers trained on it")]),
     ("drone-detector", [("4.5%", "false alarms on drone-free photos, down from 69%"), ("92.8%", "recall on 8,349 held-out images")]),
     ("drone-tracker", [("19", "ID switches, down from 72 after tuning"), ("0", "false tracks on a no-drone clip")]),
     ("drone-audio", [("90%", "of drones heard at equal noise, vs 24% baseline"), ("0.7%", "false alarms on site background")]),
@@ -34,7 +53,7 @@ PRINCIPLES = [
     ("Local first", "Training, benchmarks and the LLM assistant run on my own Mac Studio, not paid cloud GPUs."),
 ]
 
-CSS_VERSION = "1"
+CSS_VERSION = "2"
 
 
 def parse(path):
@@ -107,30 +126,41 @@ def build_card(meta):
         page(f'{meta["title"]}: model card · {NAME}', meta["tagline"], body), encoding="utf-8")
 
 
+def stats_html(stats):
+    return "".join(f'<div class="stat"><b>{html.escape(v)}</b><span>{html.escape(k)}</span></div>' for v, k in stats)
+
+
 def build_index(cards):
-    shelves = {}
-    for slug, stats in PROJECTS:
+    featured = ""
+    for slug, label, stats in FEATURED:
         meta = cards[slug]
-        stat_html = "".join(f'<div class="stat"><b>{html.escape(v)}</b><span>{html.escape(k)}</span></div>' for v, k in stats)
-        tile = f"""<section class="tile">
-<a href="{slug}.html" class="tile-media">{media(slug, "thumb")}</a>
-<div class="tile-body">
+        featured += f"""<section class="feature">
+<a href="{slug}.html" class="feature-media">{media(slug, "thumb")}</a>
+<div class="feature-body">
+<p class="badge">Flagship · {html.escape(label)}</p>
 <h3><a href="{slug}.html">{html.escape(meta["title"])}</a></h3>
 <p>{html.escape(meta["tagline"])}</p>
-<div class="stats">{stat_html}</div>
+<div class="stats three">{stats_html(stats)}</div>
 <div class="links">{links(meta)}</div>
 </div>
 </section>"""
-        shelves.setdefault(meta["shelf"], []).append(tile)
 
-    shelf_html = ""
-    intros = {
-        "Thermal search and rescue": "Finding lost people in thermal drone video, with alarms a search team reviews and a planner for where drones look next.",
-        "Counter-drone stack": "Projects that fit together: a thermal tracker for tiny drones, a camera detector, a tracker that turns detections into alerts, a microphone detector, synthetic training data, and a local assistant for FAA rules.",
-        "AI tools": "Tools for working with language models, including a benchmark that picks which local model I actually use.",
-    }
-    for shelf, tiles in shelves.items():
-        shelf_html += f'<h2>{html.escape(shelf)}</h2><p class="shelf-intro">{intros.get(shelf, "")}</p><div class="grid">{"".join(tiles)}</div>'
+    wip = "".join(f"""<div class="wip"><p class="badge muted">In progress</p><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div>"""
+                  for t, d in IN_PROGRESS)
+
+    tiles = ""
+    for slug, stats in PROJECTS:
+        meta = cards[slug]
+        tiles += f"""<section class="tile">
+<a href="{slug}.html" class="tile-media">{media(slug, "thumb")}</a>
+<div class="tile-body">
+<p class="eyebrow">{html.escape(meta["shelf"])}</p>
+<h3><a href="{slug}.html">{html.escape(meta["title"])}</a></h3>
+<p>{html.escape(meta["tagline"])}</p>
+<div class="stats">{stats_html(stats)}</div>
+<div class="links">{links(meta)}</div>
+</div>
+</section>"""
 
     principles = "".join(f"<li><b>{html.escape(t)}.</b> {html.escape(d)}</li>" for t, d in PRINCIPLES)
     stack = """<div class="stack" aria-label="How the counter-drone projects connect">
@@ -143,18 +173,27 @@ def build_index(cards):
     body = f"""<main class="wrap">
 <section class="hero">
 <h1>AI and counter-drone projects, measured honestly.</h1>
-<p class="lede">I'm {NAME}, a student building machine-learning projects end to end: data, training on my own Mac Studio,
-evaluation on held-out data, and demos you can run in a browser. Each project has a model card that says what it does,
-how it was tested, and where it fails.</p>
-<div class="links"><a class="btn primary" href="#projects">See the projects</a><a class="btn" href="{GITHUB}">GitHub profile</a></div>
+<p class="lede">I'm {NAME}, a student building machine-learning projects end to end, trained on my own Mac Studio and tested
+on held-out data. Every project has a model card that says how it was tested and where it fails.</p>
 </section>
+<section id="flagships">
+<h2 class="first">Flagship projects</h2>
+<p class="shelf-intro">The two projects I'd show first: thermal-camera AI for finding lost people and for tracking tiny drones, each scored against published baselines.</p>
+<div class="features">{featured}</div>
+{wip}
+</section>
+<section id="projects">
+<h2>More projects</h2>
+<p class="shelf-intro">Earlier and supporting work: a counter-drone stack (camera, tracker, microphone, synthetic data, FAA rules assistant) and tools for local language models.</p>
+<div class="grid small">{tiles}</div>
+<h3 class="stack-title">How the counter-drone projects connect</h3>
 {stack}
-<div id="projects">{shelf_html}</div>
+</section>
 <section class="principles"><h2>How I measure</h2><ul>{principles}</ul></section>
 </main>"""
     (ROOT / "index.html").write_text(
         page(f"{NAME} · AI and counter-drone projects",
-             "Machine-learning projects with honest model cards: thermal search and rescue, drone detection and tracking, acoustic sensing, local LLMs.",
+             "Machine-learning projects with honest model cards: thermal search and rescue, thermal counter-drone tracking, drone detection, acoustic sensing, local LLMs.",
              body, home=True), encoding="utf-8")
 
 
