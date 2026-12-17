@@ -15,8 +15,8 @@ GITHUB = "https://github.com/ovbrav"
 
 # Order and headline numbers on the home page. Every number comes from the model card.
 PROJECTS = [
-    ("aerial-awareness", [("0.84", "person AP50 with whole capture days held out"), ("0.45", "on real rescue footage it never trained on")]),
-    ("thermal-drone-tracker", [("71.0", "mSA on Anti-UAV410, vs 68.2 for SiamDT"), ("43.1", "mSA zero-shot on CST, vs 35.9 trained on it")]),
+    ("aerial-awareness", [("0.84", "person AP50 with whole capture days held out"), ("0.31", "on real rescue footage it never trained on (0.45 tiled)")]),
+    ("thermal-drone-tracker", [("71.0", "mSA on Anti-UAV410, vs 68.2 for SiamDT"), ("43.1", "mSA on CST, never trained on it; vs 35.9 for trackers trained on it")]),
     ("drone-detector", [("4.5%", "false alarms on drone-free photos, down from 69%"), ("92.8%", "recall on 8,349 held-out images")]),
     ("drone-tracker", [("19", "ID switches, down from 72 after tuning"), ("0", "false tracks on a no-drone clip")]),
     ("drone-audio", [("90%", "of drones heard at equal noise, vs 24% baseline"), ("0.7%", "false alarms on site background")]),
