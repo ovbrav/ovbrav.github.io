@@ -1,0 +1,43 @@
+---
+title: Thermal Counter-Drone Tracker
+tagline: Tracks a drone a few pixels wide in thermal video, says "absent" when it leaves view, and re-acquires it.
+repo: https://github.com/ovbrav/thermal-drone-tracker
+media: thermal-drone-tracker
+shelf: Counter-drone stack
+---
+
+## At a glance
+
+| | |
+|---|---|
+| **Task** | Single-object tracking of small drones in thermal infrared video, including reporting when the drone is out of view |
+| **Pipeline** | RF-DETR Large detector fine-tuned on Anti-UAV410 → tracker with a presence score and camera-motion compensation, tuned on the validation set only |
+| **Metric** | Mean state accuracy (mSA): box overlap when the drone is visible, credit for saying "absent" when it isn't |
+| **Trained on** | One Mac Studio (Apple GPU) |
+| **License** | Code MIT. Datasets are for academic research only |
+
+## Evaluation
+
+| Test set | This project | Published baseline, re-scored with the official code |
+|---|---|---|
+| **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 in its paper) |
+| **CST Anti-UAV test** (60 videos), zero-shot | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84, both trained on CST |
+
+- Both numbers come from the official toolkits' own scoring code; the test set was run once, with
+  settings frozen on validation.
+- Ahead of SiamDT on all 10 Anti-UAV410 attributes, most on occlusion (+11.5) and background clutter (+7.2).
+- A literature search (not exhaustive) found published Anti-UAV410 results up to 69.18 (MCATrack,
+  ICCV 2025). Claim: above the best published result found, not "state of the art".
+- Zero-shot on CST: the detector never saw a CST frame and nothing was tuned on CST.
+
+## Known failures and limits
+
+- The biggest losses are detector misses: 6,624 test frames where the drone was visible but reported
+  absent, and 6,081 with the box on clutter.
+- When the drone is really gone, a box is still drawn on 313 of every 1,000 such frames. A fix tried on
+  validation did not help, so the test was not re-run.
+- Fast motion is the weakest case on CST (39.0 mSA).
+
+## Reproduce
+
+`scripts/download.sh`, then the run queue in the [README](https://github.com/ovbrav/thermal-drone-tracker).

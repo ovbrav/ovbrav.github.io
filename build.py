@@ -15,6 +15,8 @@ GITHUB = "https://github.com/ovbrav"
 
 # Order and headline numbers on the home page. Every number comes from the model card.
 PROJECTS = [
+    ("aerial-awareness", [("0.84", "person AP50 with whole capture days held out"), ("0.45", "on real rescue footage it never trained on")]),
+    ("thermal-drone-tracker", [("71.0", "mSA on Anti-UAV410, vs 68.2 for SiamDT"), ("43.1", "mSA zero-shot on CST, vs 35.9 trained on it")]),
     ("drone-detector", [("4.5%", "false alarms on drone-free photos, down from 69%"), ("92.8%", "recall on 8,349 held-out images")]),
     ("drone-tracker", [("19", "ID switches, down from 72 after tuning"), ("0", "false tracks on a no-drone clip")]),
     ("drone-audio", [("90%", "of drones heard at equal noise, vs 24% baseline"), ("0.7%", "false alarms on site background")]),
@@ -123,7 +125,8 @@ def build_index(cards):
 
     shelf_html = ""
     intros = {
-        "Counter-drone stack": "Five projects that fit together: a camera detector, a tracker that turns detections into alerts, a microphone detector, synthetic training data, and a local assistant for FAA rules.",
+        "Thermal search and rescue": "Finding lost people in thermal drone video, with alarms a search team reviews and a planner for where drones look next.",
+        "Counter-drone stack": "Projects that fit together: a thermal tracker for tiny drones, a camera detector, a tracker that turns detections into alerts, a microphone detector, synthetic training data, and a local assistant for FAA rules.",
         "AI tools": "Tools for working with language models, including a benchmark that picks which local model I actually use.",
     }
     for shelf, tiles in shelves.items():
@@ -151,7 +154,7 @@ how it was tested, and where it fails.</p>
 </main>"""
     (ROOT / "index.html").write_text(
         page(f"{NAME} · AI and counter-drone projects",
-             "Machine-learning projects with honest model cards: drone detection, tracking, acoustic sensing, local LLMs.",
+             "Machine-learning projects with honest model cards: thermal search and rescue, drone detection and tracking, acoustic sensing, local LLMs.",
              body, home=True), encoding="utf-8")
 
 

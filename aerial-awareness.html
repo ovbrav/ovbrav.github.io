@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerial Awareness: Thermal Search and Rescue: model card · Oliver</title>
+<meta name="description" content="Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.">
+<meta property="og:title" content="Aerial Awareness: Thermal Search and Rescue: model card · Oliver">
+<meta property="og:description" content="Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="./">← All projects</a><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
+<main class="wrap card-page">
+<p class="eyebrow">Thermal search and rescue · Model card</p>
+<h1>Aerial Awareness: Thermal Search and Rescue</h1>
+<p class="lede">Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.</p>
+<div class="links"><a class="btn" href="https://github.com/ovbrav/aerial-awareness">Code</a></div>
+<img class="media" src="media/aerial-awareness.jpg" alt="Sample output of aerial-awareness" loading="lazy">
+
+<article class="prose"><h2>At a glance</h2>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td>Detect people (plus animals and vehicles) in thermal drone imagery for wilderness search and rescue</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>RF-DETR Large (Apache-2.0), fine-tuned at 896 px. Deployed: <code>hituav_only</code>, picked on a separate stand-in set before the rescue-footage test</td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>Detector with 320 px zoomed tiles for 5-10 px people → BoT-SORT (ReID off) → place-keyed alarm layer (8 hits in 12 frames) → shared search map for three drones → human review queue</td>
+</tr>
+<tr>
+<td><strong>Trained on</strong></td>
+<td>One Mac Studio (Apple GPU), no cloud GPUs</td>
+</tr>
+<tr>
+<td><strong>License</strong></td>
+<td>Code MIT. Weights trained on HIT-UAV only: any use, with dataset credit</td>
+</tr>
+</tbody>
+</table>
+<h2>What it's for</h2>
+<p>Helping a search team check a short list of places instead of hours of thermal video. Every alarm
+goes to a person who confirms or dismisses it.</p>
+<p><strong>Not for:</strong> following, identifying or targeting anyone. There is no re-identification model, alarms
+are keyed to map positions rather than track ids, and no drone is ever given a moving target.</p>
+<h2>Evaluation</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Person AP50 [95% interval, whole flights resampled]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HIT-UAV, whole capture days held out</strong> (3 folds pooled, the honest headline)</td>
+<td><strong>0.842 [0.785, 0.880]</strong>; per fold 0.937 / 0.769 / 0.575</td>
+</tr>
+<tr>
+<td>HIT-UAV official split (<em>optimistic</em>: test shares flights with training)</td>
+<td>0.951 [0.920, 0.965]; published YOLOv8-s 0.937</td>
+</tr>
+<tr>
+<td><strong>Real SAR missions, never trained on</strong> (AIResQ, 1,988 frames)</td>
+<td><strong>0.449 [0.350, 0.633]</strong></td>
+</tr>
+<tr>
+<td>Forest, snow and night, never trained on (WiSARD, 4,833 frames)</td>
+<td>0.362 [0.253, 0.487]</td>
+</tr>
+</tbody>
+</table>
+<p>The rescue-footage numbers come from one scoring run, with tile size, model and thresholds written
+down in the repo before it ran. Detectors trained on HIT-UAV scored 0.12 to 0.22 on AIResQ in its
+own paper; trained on AIResQ itself, 0.55.</p>
+<h2>A negative result, reported</h2>
+<p>A frozen "fix list" (more thermal datasets, tiled training, photometric augmentation) was meant to close
+the gap on real rescue footage. On the stand-in set used to choose, it barely beat the first model and
+stayed well below the simpler HIT-UAV-only model, so the simpler model shipped. On the real footage the
+picture was mixed (the fix-list model did best on WiSARD, 0.454) with heavily overlapping intervals,
+and the choice was not changed after looking.</p>
+<h2>Known failures and limits</h2>
+<ul>
+<li>Trained on a campus and on savanna. Two thirds of AIResQ's people are under 16 px, and WiSARD's
+  misses are oblique, close-range views.</li>
+<li>At 1 false box per 10 frames, only about 1 person in 4 is found on real rescue footage.</li>
+<li>The multi-drone search planner is tested in simulation only, and its results are marked as such.</li>
+</ul>
+<h2>Reproduce</h2>
+<p><code>scripts/reproduce.sh check | data | headline</code>. Details, datasets and licenses in the
+<a href="https://github.com/ovbrav/aerial-awareness">README</a>.</p></article>
+</main>
+<footer><div class="wrap">Built and measured by Oliver. Source for this site: <a href="https://github.com/ovbrav/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
+</body>
+</html>
