@@ -7,13 +7,13 @@
 <meta name="description" content="Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.">
 <meta property="og:title" content="Thermal Counter-Drone Tracker: model card · Oliver">
 <meta property="og:description" content="Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="./">← All projects</a><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
 <main class="wrap card-page">
-<p class="eyebrow">Counter-drone stack · Model card</p>
+<p class="eyebrow">Flagship · Counter-drone tracking · Model card</p>
 <h1>Thermal Counter-Drone Tracker</h1>
 <p class="lede">Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.</p>
 <div class="links"><a class="btn" href="https://github.com/ovbrav/thermal-drone-tracker">Code</a></div>
@@ -71,12 +71,24 @@
 <li>Both numbers come from the official toolkits' own scoring code; the test set was run once, with
   settings frozen on validation.</li>
 <li>Ahead of SiamDT on all 10 Anti-UAV410 attributes (newer trackers don't publish per-attribute results), most on occlusion (+11.5) and background clutter (+7.2).</li>
-<li>A literature search (not exhaustive) found published Anti-UAV410 state accuracy up to 69.18
-  (MCATrack, ICCV 2025; also DAFTrack 69.1, DLST 68.81). Claim: 1.84 above the best published result
-  found, not "state of the art". mSA is the toolkit's SA, averaged over sequences.</li>
+<li>Newer trackers report Anti-UAV410 state accuracy up to 69.18 as published (MCATrack, ICCV 2025;
+  also DAFTrack 69.1, DLST 68.81), but their result files are not released, so they could not be
+  re-scored. One 2025 preprint (SiamDFF) prints 72.1 with what looks like a different protocol. Until
+  that is checked, the comparison here is only against SiamDT, which was re-scored with the official
+  code. mSA is the toolkit's SA, averaged over sequences.</li>
 <li>CST with no CST training: trained only on the Anti-UAV410 train split, the detector never saw a CST
   frame and nothing was tuned on CST. The fairest comparison is the CST paper's own trackers trained on
   Anti-UAV410 only (30.95 and 30.96).</li>
+</ul>
+<h2>Parts of this project</h2>
+<ul>
+<li><strong>C++ edge build.</strong> The whole tracker in C++17 with the detector in ONNX Runtime on the CPU, no Python at run time.
+  On all 90 validation sequences it gives the same answer as the Python tracker on every frame (73.65 vs 73.65 mSA,
+  0 of 94,711 frames differ); full pipeline 3.8 fps on 6 CPU threads of an M5 Max, 8 fps detector at 672 px for
+  -0.68 mSA. Validation split only. <a href="https://github.com/ovbrav/thermal-drone-tracker/tree/main/cpp">cpp/README</a></li>
+<li><strong>Camera detector front end.</strong> A visible-light drone detector that runs in the browser:
+  <a href="drone-detector.html">model card</a>, <a href="https://huggingface.co/spaces/ovbrav/drone-detector">live demo</a>.</li>
+<li><strong>Tracking console.</strong> Multi-drone IDs, flight paths and zone alerts on video: <a href="drone-tracker.html">model card</a>.</li>
 </ul>
 <h2>Known failures and limits</h2>
 <ul>

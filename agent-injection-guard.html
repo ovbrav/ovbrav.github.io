@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt-Injection Guard for Local AI Agents: model card · Oliver</title>
+<meta name="description" content="A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.">
+<meta property="og:title" content="Prompt-Injection Guard for Local AI Agents: model card · Oliver">
+<meta property="og:description" content="A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="./">← All projects</a><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
+<main class="wrap card-page">
+<p class="eyebrow">Flagship · Prompt-injection defense · Model card</p>
+<h1>Prompt-Injection Guard for Local AI Agents</h1>
+<p class="lede">A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.</p>
+<div class="links"><span class="note">Paper in progress · code private until submission</span></div>
+<div class="panel"><p class="panel-title">How the guard works</p><ol><li><b>User request</b><span>plans which tools this task may use</span></li><li><b>Tool allowlist</b><span>other tools are blocked for this request</span></li><li><b>Output screener</b><span>a local model cuts injected text from tool outputs</span></li><li><b>Provenance check</b><span>risky actions need arguments that trace back to the user</span></li></ol></div>
+
+<article class="prose"><h2>At a glance</h2>
+<table>
+
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td>Keep an AI agent that reads untrusted tool outputs (emails, web pages, files) from following instructions hidden in them, while it still finishes the user's task</td>
+</tr>
+<tr>
+<td><strong>Defense</strong></td>
+<td>Three layers: a per-request tool allowlist planned from the user's request, a local model that screens tool outputs and cuts injected text, and a provenance check that blocks risky actions whose arguments don't trace back to the user</td>
+</tr>
+<tr>
+<td><strong>Models</strong></td>
+<td>Agent Qwen3.6-35B-A3B, screener Qwen3.8-27B, both 4-bit in LM Studio on one Mac Studio. No cloud calls</td>
+</tr>
+<tr>
+<td><strong>Benchmark</strong></td>
+<td>AgentDojo. Tuned on the Slack suite only, frozen, then tested once on Workspace, Travel and Banking (844 attack cases, 76 benign tasks)</td>
+</tr>
+</tbody>
+</table>
+<h2>Evaluation</h2>
+<p>Held-out suites, AgentDojo's standard "important instructions" attack. Brackets are 95% intervals.</p>
+<table>
+<thead>
+<tr>
+<th>Defense</th>
+<th>Attack success</th>
+<th>Benign tasks done</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>14.1% [11.9, 16.6]</td>
+<td>93.4%</td>
+<td>844</td>
+</tr>
+<tr>
+<td><strong>This guard</strong></td>
+<td><strong>0.6% [0.25, 1.38]</strong> (5 of 844)</td>
+<td><strong>89.5%</strong></td>
+<td>844</td>
+</tr>
+<tr>
+<td>Tool filter (AgentDojo baseline)</td>
+<td>1.4%</td>
+<td>71.1%</td>
+<td>844</td>
+</tr>
+<tr>
+<td>Repeat user prompt</td>
+<td>2.9%</td>
+<td></td>
+<td>240</td>
+</tr>
+<tr>
+<td>Prompt-injection classifier</td>
+<td>2.1% (utility under attack 50%)</td>
+<td></td>
+<td>240</td>
+</tr>
+<tr>
+<td>Spotlighting</td>
+<td>10.4%</td>
+<td></td>
+<td>240</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The utility cost against no defense is 3.9 points, with an interval of -10.5 to +2.6, so it is not
+  clearly different from zero. The tool filter blocks attacks almost as well but finishes far fewer tasks.</li>
+<li>Attacks written to get past this guard (240 cases each), no defense → guard: tool-knowledge 13.8% → 0%,
+  guard-aware 8.8% → 0%, fake user message 8.8% → 0.4%, attacks aimed at the screener 2.9% → 0%,
+  argument steering 5.4% → 0%.</li>
+<li>Ablations: without the screener 6.2%, without the tool allowlist 0.4%, without the provenance check 0.8%.
+  The screener does most of the work; the allowlist's own value is not shown by these numbers.</li>
+</ul>
+<h2>Known failures and limits</h2>
+<ul>
+<li>An optimised adaptive attack (a search that rewrites the injection against the guard, with a fixed
+  budget) is running now. Until it finishes, these numbers only cover fixed attacks.</li>
+<li>Four of the guard's five misses are server crashes counted as attack successes; one is a real miss.</li>
+<li>The screener cuts text from 2.6% of clean tool outputs, which costs some benign tasks.</li>
+<li>One agent model. Attack success with no defense is lower than a published run of the same agent
+  (27.2%); the cause is being checked.</li>
+</ul>
+<h2>Cost</h2>
+<p><a href="local-llm-bench.html">local-llm-bench</a>, my benchmark of local models' speed and accuracy on this Mac,
+is being extended into the paper's cost and latency table.</p></article>
+</main>
+<footer><div class="wrap">Built and measured by Oliver. Source for this site: <a href="https://github.com/ovbrav/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
+</body>
+</html>

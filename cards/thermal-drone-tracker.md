@@ -3,7 +3,7 @@ title: Thermal Counter-Drone Tracker
 tagline: Tracks a drone a few pixels wide in thermal video, says "absent" when it leaves view, and re-acquires it.
 repo: https://github.com/ovbrav/thermal-drone-tracker
 media: thermal-drone-tracker
-shelf: Counter-drone stack
+shelf: Flagship · Counter-drone tracking
 ---
 
 ## At a glance
@@ -26,12 +26,24 @@ shelf: Counter-drone stack
 - Both numbers come from the official toolkits' own scoring code; the test set was run once, with
   settings frozen on validation.
 - Ahead of SiamDT on all 10 Anti-UAV410 attributes (newer trackers don't publish per-attribute results), most on occlusion (+11.5) and background clutter (+7.2).
-- A literature search (not exhaustive) found published Anti-UAV410 state accuracy up to 69.18
-  (MCATrack, ICCV 2025; also DAFTrack 69.1, DLST 68.81). Claim: 1.84 above the best published result
-  found, not "state of the art". mSA is the toolkit's SA, averaged over sequences.
+- Newer trackers report Anti-UAV410 state accuracy up to 69.18 as published (MCATrack, ICCV 2025;
+  also DAFTrack 69.1, DLST 68.81), but their result files are not released, so they could not be
+  re-scored. One 2025 preprint (SiamDFF) prints 72.1 with what looks like a different protocol. Until
+  that is checked, the comparison here is only against SiamDT, which was re-scored with the official
+  code. mSA is the toolkit's SA, averaged over sequences.
 - CST with no CST training: trained only on the Anti-UAV410 train split, the detector never saw a CST
   frame and nothing was tuned on CST. The fairest comparison is the CST paper's own trackers trained on
   Anti-UAV410 only (30.95 and 30.96).
+
+## Parts of this project
+
+- **C++ edge build.** The whole tracker in C++17 with the detector in ONNX Runtime on the CPU, no Python at run time.
+  On all 90 validation sequences it gives the same answer as the Python tracker on every frame (73.65 vs 73.65 mSA,
+  0 of 94,711 frames differ); full pipeline 3.8 fps on 6 CPU threads of an M5 Max, 8 fps detector at 672 px for
+  -0.68 mSA. Validation split only. [cpp/README](https://github.com/ovbrav/thermal-drone-tracker/tree/main/cpp)
+- **Camera detector front end.** A visible-light drone detector that runs in the browser:
+  [model card](drone-detector.html), [live demo](https://huggingface.co/spaces/ovbrav/drone-detector).
+- **Tracking console.** Multi-drone IDs, flight paths and zone alerts on video: [model card](drone-tracker.html).
 
 ## Known failures and limits
 

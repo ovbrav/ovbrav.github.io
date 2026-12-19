@@ -3,7 +3,7 @@ title: Aerial Awareness: Thermal Search and Rescue
 tagline: Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.
 repo: https://github.com/ovbrav/aerial-awareness
 media: aerial-awareness
-shelf: Thermal search and rescue
+shelf: Flagship · Thermal search and rescue
 ---
 
 ## At a glance
