@@ -91,6 +91,11 @@
   <a href="drone-detector.html">model card</a>, <a href="https://huggingface.co/spaces/ovbrav/drone-detector">live demo</a>.</li>
 <li><strong>Tracking console.</strong> Multi-drone IDs, flight paths and zone alerts on video: <a href="drone-tracker.html">model card</a>.</li>
 </ul>
+<h2>Reading the demo</h2>
+<p>The bar at the bottom is the presence score: a smoothed match score (detector confidence weighted by
+motion, appearance and size agreement) that decides when to report "absent". It is not a probability
+and can go slightly above 1, so the bar is capped and the number is not shown. The white tick is the
+threshold for reporting a box.</p>
 <h2>Known failures and limits</h2>
 <ul>
 <li>The biggest losses are detector misses: 6,624 test frames where the drone was visible but reported
