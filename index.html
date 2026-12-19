@@ -25,7 +25,7 @@ on held-out data. Every project has a model card that says how it was tested and
 <p class="badge">Flagship 1 · Counter-drone tracking</p>
 <h3><a href="thermal-drone-tracker.html">Thermal Counter-Drone Tracker</a></h3>
 <p>Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.</p>
-<div class="stats three"><div class="stat"><b>71.02</b><span>mSA on Anti-UAV410, above every published result found using the standard protocol (MCATrack 69.18)</span></div><div class="stat"><b>43.07</b><span>mSA on CST, trained only on Anti-UAV410 (comparable trackers: about 31)</span></div><div class="stat"><b>3.8 fps</b><span>end to end on 6 CPU threads in the C++ build (8 fps detector at 672 px), same answers as Python</span></div></div>
+<div class="stats three"><div class="stat"><b>71.02</b><span>mSA on Anti-UAV410, above every published result found using the standard protocol (MCATrack 69.18)</span></div><div class="stat"><b>43.07</b><span>mSA on CST, trained only on Anti-UAV410 (comparable trackers: about 31)</span></div><div class="stat"><b>3.8 fps</b><span>end to end on 6 CPU threads in the C++ build, with 0 of 94,711 frames differing from Python</span></div></div>
 <p class="parts"><span>Includes</span><a href="https://github.com/ovbrav/thermal-drone-tracker/tree/main/cpp">C++ edge build</a><a href="drone-detector.html">Camera detector + live demo</a><a href="drone-tracker.html">Tracking console</a></p>
 <div class="links"><a class="btn primary" href="thermal-drone-tracker.html">Model card</a><a class="btn" href="https://github.com/ovbrav/thermal-drone-tracker">Code</a></div>
 </div>
