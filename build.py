@@ -24,9 +24,9 @@ FEATURED = [
         ("Camera detector + live demo", "drone-detector.html"),
         ("Tracking console", "drone-tracker.html")]),
     ("agent-injection-guard", "Prompt-injection defense", [
-        ("0.6%", "attack success on 844 held-out AgentDojo cases, down from 14.1% with no defense"),
-        ("89.5%", "of benign tasks still done, vs 93.4% with no defense"),
-        ("≤ 0.4%", "success for 5 attacks written to get past the guard"),
+        ("3", "defense layers between the agent and its tools"),
+        ("0", "cloud calls: agent and screener are local open-weight models"),
+        ("Held out", "tuned on one AgentDojo suite, tested once on the others"),
     ], [("Local model benchmark (cost table)", "local-llm-bench.html")]),
     ("aerial-awareness", "Thermal search and rescue", [
         ("0.84", "person AP50 with whole capture days held out (3 folds pooled)"),
