@@ -17,7 +17,7 @@ GITHUB = "https://github.com/ovbrav"
 # parts: (label, href) links to the smaller projects folded into each flagship.
 FEATURED = [
     ("thermal-drone-tracker", "Counter-drone tracking", [
-        ("71.02", "mSA on Anti-UAV410, vs 68.19 for SiamDT re-scored with the official code"),
+        ("71.02", "mSA on Anti-UAV410, above every published result found using the standard protocol (MCATrack 69.18)"),
         ("43.07", "mSA on CST, trained only on Anti-UAV410 (comparable trackers: about 31)"),
         ("0 / 94,711", "frames differ between the C++ edge build and Python"),
     ], [("C++ edge build", "https://github.com/ovbrav/thermal-drone-tracker/tree/main/cpp"),

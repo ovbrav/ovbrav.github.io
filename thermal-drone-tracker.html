@@ -71,11 +71,12 @@
 <li>Both numbers come from the official toolkits' own scoring code; the test set was run once, with
   settings frozen on validation.</li>
 <li>Ahead of SiamDT on all 10 Anti-UAV410 attributes (newer trackers don't publish per-attribute results), most on occlusion (+11.5) and background clutter (+7.2).</li>
-<li>Newer trackers report Anti-UAV410 state accuracy up to 69.18 as published (MCATrack, ICCV 2025;
-  also DAFTrack 69.1, DLST 68.81), but their result files are not released, so they could not be
-  re-scored. One 2025 preprint (SiamDFF) prints 72.1 with what looks like a different protocol. Until
-  that is checked, the comparison here is only against SiamDT, which was re-scored with the official
-  code. mSA is the toolkit's SA, averaged over sequences.</li>
+<li>A literature search (not exhaustive) found published Anti-UAV410 state accuracy up to 69.18
+  (MCATrack, ICCV 2025; also DAFTrack 69.1, DLST 68.81). One paper, SiamDFF (IEEE TMM), prints 72.1
+  on "UAV410" without stating the split or protocol, and its baselines score far below their standard
+  numbers (GlobalTrack 60.1 vs 66.4), so it isn't comparable. Claim: above every published result found
+  that uses the standard protocol (official split and toolkit), 1.84 above MCATrack's 69.18, not "state
+  of the art". mSA is the toolkit's SA, averaged over sequences.</li>
 <li>CST with no CST training: trained only on the Anti-UAV410 train split, the detector never saw a CST
   frame and nothing was tuned on CST. The fairest comparison is the CST paper's own trackers trained on
   Anti-UAV410 only (30.95 and 30.96).</li>
