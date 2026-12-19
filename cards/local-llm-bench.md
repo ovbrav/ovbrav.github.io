@@ -3,7 +3,7 @@ title: local-llm-bench
 tagline: Which local model should I actually use? A benchmark of coding, reasoning and prompt writing on my Mac Studio.
 repo: https://github.com/ovbrav/local-llm-bench
 media: local-llm-bench
-shelf: AI tools
+shelf: Part of flagship 2 · Prompt-injection defense
 ---
 
 ## At a glance
@@ -11,7 +11,7 @@ shelf: AI tools
 | | |
 |---|---|
 | **Task** | Score local LLMs on the three jobs I use them for, plus speed |
-| **Suites** | 30 hand-written Python tasks with hidden unit tests, 40 seeded logic and math puzzles, 30 prompt-writing ideas scored by [PromptTinker](prompttinker.html)'s checker |
+| **Suites** | 30 hand-written Python tasks with hidden unit tests, 40 seeded logic and math puzzles, 30 prompt-writing ideas scored by [PromptTinker](https://github.com/ovbrav/prompttinker)'s checker |
 | **Works with** | Any OpenAI-compatible server: LM Studio, Ollama, llama.cpp |
 | **Run on** | Mac Studio (M5 Max, 64 GB), LM Studio, MLX models, 11 December 2026 |
 | **License** | MIT |

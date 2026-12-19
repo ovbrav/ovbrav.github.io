@@ -3,122 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oliver · AI and counter-drone projects</title>
-<meta name="description" content="Machine-learning projects with honest model cards: thermal search and rescue, thermal counter-drone tracking, drone detection, acoustic sensing, local LLMs.">
-<meta property="og:title" content="Oliver · AI and counter-drone projects">
-<meta property="og:description" content="Machine-learning projects with honest model cards: thermal search and rescue, thermal counter-drone tracking, drone detection, acoustic sensing, local LLMs.">
-<link rel="stylesheet" href="style.css?v=2">
+<title>Oliver · Thermal drone AI and agent security</title>
+<meta name="description" content="Three flagship machine-learning projects with honest model cards: a thermal counter-drone tracker, a prompt-injection defense for local AI agents, and thermal search and rescue.">
+<meta property="og:title" content="Oliver · Thermal drone AI and agent security">
+<meta property="og:description" content="Three flagship machine-learning projects with honest model cards: a thermal counter-drone tracker, a prompt-injection defense for local AI agents, and thermal search and rescue.">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
 <main class="wrap">
 <section class="hero">
-<h1>AI and counter-drone projects, measured honestly.</h1>
+<h1>Thermal drone AI and agent security, measured honestly.</h1>
 <p class="lede">I'm Oliver, a student building machine-learning projects end to end, trained on my own Mac Studio and tested
 on held-out data. Every project has a model card that says how it was tested and where it fails.</p>
 </section>
 <section id="flagships">
-<h2 class="first">Flagship projects</h2>
-<p class="shelf-intro">The two projects I'd show first: thermal-camera AI for finding lost people and for tracking tiny drones, each scored against published baselines.</p>
 <div class="features"><section class="feature">
+<a href="thermal-drone-tracker.html" class="feature-media"><video class="thumb" src="media/thermal-drone-tracker.mp4" poster="media/thermal-drone-tracker.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of thermal-drone-tracker"></video></a>
+<div class="feature-body">
+<p class="badge">Flagship 1 · Counter-drone tracking</p>
+<h3><a href="thermal-drone-tracker.html">Thermal Counter-Drone Tracker</a></h3>
+<p>Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.</p>
+<div class="stats three"><div class="stat"><b>71.02</b><span>mSA on Anti-UAV410, above every published result found using the standard protocol (MCATrack 69.18)</span></div><div class="stat"><b>43.07</b><span>mSA on CST, trained only on Anti-UAV410 (comparable trackers: about 31)</span></div><div class="stat"><b>0 / 94,711</b><span>frames differ between the C++ edge build and Python</span></div></div>
+<p class="parts"><span>Includes</span><a href="https://github.com/ovbrav/thermal-drone-tracker/tree/main/cpp">C++ edge build</a><a href="drone-detector.html">Camera detector + live demo</a><a href="drone-tracker.html">Tracking console</a></p>
+<div class="links"><a class="btn primary" href="thermal-drone-tracker.html">Model card</a><a class="btn" href="https://github.com/ovbrav/thermal-drone-tracker">Code</a></div>
+</div>
+</section><section class="feature">
+<a href="agent-injection-guard.html" class="feature-media"><div class="panel"><p class="panel-title">How the guard works</p><ol><li><b>User request</b><span>plans which tools this task may use</span></li><li><b>Tool allowlist</b><span>other tools are blocked for this request</span></li><li><b>Output screener</b><span>a local model cuts injected text from tool outputs</span></li><li><b>Provenance check</b><span>risky actions need arguments that trace back to the user</span></li></ol></div></a>
+<div class="feature-body">
+<p class="badge">Flagship 2 · Prompt-injection defense</p>
+<h3><a href="agent-injection-guard.html">Prompt-Injection Guard for Local AI Agents</a></h3>
+<p>A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.</p>
+<div class="stats three"><div class="stat"><b>3</b><span>defense layers between the agent and its tools</span></div><div class="stat"><b>0</b><span>cloud calls: agent and screener are local open-weight models</span></div><div class="stat"><b>Held out</b><span>tuned on one AgentDojo suite, tested once on the others</span></div></div>
+<p class="parts"><span>Includes</span><a href="local-llm-bench.html">Local model benchmark (cost table)</a></p>
+<div class="links"><a class="btn primary" href="agent-injection-guard.html">Model card</a><span class="note">Paper in preparation · results and code after submission</span></div>
+</div>
+</section><section class="feature">
 <a href="aerial-awareness.html" class="feature-media"><img class="thumb" src="media/aerial-awareness.jpg" alt="Sample output of aerial-awareness" loading="lazy"></a>
 <div class="feature-body">
-<p class="badge">Flagship · Thermal search and rescue</p>
+<p class="badge">Flagship 3 · Thermal search and rescue</p>
 <h3><a href="aerial-awareness.html">Aerial Awareness: Thermal Search and Rescue</a></h3>
 <p>Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.</p>
 <div class="stats three"><div class="stat"><b>0.84</b><span>person AP50 with whole capture days held out (3 folds pooled)</span></div><div class="stat"><b>0.31</b><span>on real rescue footage it never trained on; 0.45 with zoomed tiles</span></div><div class="stat"><b>0.95</b><span>on the official HIT-UAV split (optimistic: shared flights), vs 0.94 published</span></div></div>
+
 <div class="links"><a class="btn primary" href="aerial-awareness.html">Model card</a><a class="btn" href="https://github.com/ovbrav/aerial-awareness">Code</a></div>
 </div>
-</section><section class="feature">
-<a href="thermal-drone-tracker.html" class="feature-media"><video class="thumb" src="media/thermal-drone-tracker.mp4" poster="media/thermal-drone-tracker.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of thermal-drone-tracker"></video></a>
-<div class="feature-body">
-<p class="badge">Flagship · Counter-drone tracking</p>
-<h3><a href="thermal-drone-tracker.html">Thermal Counter-Drone Tracker</a></h3>
-<p>Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.</p>
-<div class="stats three"><div class="stat"><b>71.02</b><span>mSA on Anti-UAV410, above the best published result found (69.18)</span></div><div class="stat"><b>10 / 10</b><span>Anti-UAV410 attributes ahead of SiamDT, re-scored from released results</span></div><div class="stat"><b>43.07</b><span>mSA on CST, trained only on Anti-UAV410 (comparable trackers: about 31)</span></div></div>
-<div class="links"><a class="btn primary" href="thermal-drone-tracker.html">Model card</a><a class="btn" href="https://github.com/ovbrav/thermal-drone-tracker">Code</a></div>
-</div>
 </section></div>
-<div class="wip"><p class="badge muted">In progress</p><h3>Prompt-injection defense for local AI agents</h3><p>A layered guard (tool allowlist, a local model screening tool outputs, provenance checks on risky actions) tested on the AgentDojo benchmark with local models only. Held-out results and adaptive attacks are running now.</p></div>
 </section>
-<section id="projects">
-<h2>More projects</h2>
-<p class="shelf-intro">Earlier and supporting work: a counter-drone stack (camera, tracker, microphone, synthetic data, FAA rules assistant) and tools for local language models.</p>
-<div class="grid small"><section class="tile">
-<a href="drone-detector.html" class="tile-media"><video class="thumb" src="media/drone-detector.mp4" poster="media/drone-detector.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-detector"></video></a>
-<div class="tile-body">
-<p class="eyebrow">Counter-drone stack</p>
-<h3><a href="drone-detector.html">Drone Detector</a></h3>
-<p>A small YOLO model that finds drones in photos and video, running in the browser.</p>
-<div class="stats"><div class="stat"><b>4.5%</b><span>false alarms on drone-free photos, down from 69%</span></div><div class="stat"><b>92.8%</b><span>recall on 8,349 held-out images</span></div></div>
-<div class="links"><a class="btn primary" href="drone-detector.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-detector">Code</a><a class="btn" href="https://huggingface.co/spaces/ovbrav/drone-detector">Live demo</a></div>
-</div>
-</section><section class="tile">
-<a href="drone-tracker.html" class="tile-media"><video class="thumb" src="media/drone-tracker.mp4" poster="media/drone-tracker.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-tracker"></video></a>
-<div class="tile-body">
-<p class="eyebrow">Counter-drone stack</p>
-<h3><a href="drone-tracker.html">Drone Tracker</a></h3>
-<p>A mini counter-drone console that tracks every drone with its own ID and raises zone alerts.</p>
-<div class="stats"><div class="stat"><b>19</b><span>ID switches, down from 72 after tuning</span></div><div class="stat"><b>0</b><span>false tracks on a no-drone clip</span></div></div>
-<div class="links"><a class="btn primary" href="drone-tracker.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-tracker">Code</a></div>
-</div>
-</section><section class="tile">
-<a href="drone-audio.html" class="tile-media"><video class="thumb" src="media/drone-audio.mp4" poster="media/drone-audio.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-audio"></video></a>
-<div class="tile-body">
-<p class="eyebrow">Counter-drone stack</p>
-<h3><a href="drone-audio.html">Acoustic Drone Detector</a></h3>
-<p>A 120k-parameter CNN that hears drones in one-second audio clips, running in the browser.</p>
-<div class="stats"><div class="stat"><b>90%</b><span>of drones heard at equal noise, vs 24% baseline</span></div><div class="stat"><b>0.7%</b><span>false alarms on site background</span></div></div>
-<div class="links"><a class="btn primary" href="drone-audio.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-audio">Code</a><a class="btn" href="https://huggingface.co/spaces/ovbrav/drone-audio">Live demo</a></div>
-</div>
-</section><section class="tile">
-<a href="drone-ops-assistant.html" class="tile-media"><video class="thumb" src="media/drone-ops-assistant.mp4" poster="media/drone-ops-assistant.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of drone-ops-assistant"></video></a>
-<div class="tile-body">
-<p class="eyebrow">Counter-drone stack</p>
-<h3><a href="drone-ops-assistant.html">Drone Ops Assistant</a></h3>
-<p>A fully local RAG assistant that answers FAA drone-rule questions with a citation for every claim.</p>
-<div class="stats"><div class="stat"><b>26% → 95%</b><span>correct with retrieval, same local model</span></div><div class="stat"><b>0</b><span>cloud calls</span></div></div>
-<div class="links"><a class="btn primary" href="drone-ops-assistant.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-ops-assistant">Code</a></div>
-</div>
-</section><section class="tile">
-<a href="drone-synth.html" class="tile-media"><img class="thumb" src="media/drone-synth.jpg" alt="Sample output of drone-synth" loading="lazy"></a>
-<div class="tile-body">
-<p class="eyebrow">Counter-drone stack</p>
-<h3><a href="drone-synth.html">drone-synth</a></h3>
-<p>A Blender pipeline that renders labeled synthetic drone images, and an honest test of whether they help.</p>
-<div class="stats"><div class="stat"><b>21% → 11%</b><span>false alarms with synthetic data, when real data is scarce</span></div><div class="stat"><b>0</b><span>measurable gain with plenty of real data</span></div></div>
-<div class="links"><a class="btn primary" href="drone-synth.html">Model card</a><a class="btn" href="https://github.com/ovbrav/drone-synth">Code</a></div>
-</div>
-</section><section class="tile">
-<a href="local-llm-bench.html" class="tile-media"><video class="thumb" src="media/local-llm-bench.mp4" poster="media/local-llm-bench.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of local-llm-bench"></video></a>
-<div class="tile-body">
-<p class="eyebrow">AI tools</p>
-<h3><a href="local-llm-bench.html">local-llm-bench</a></h3>
-<p>Which local model should I actually use? A benchmark of coding, reasoning and prompt writing on my Mac Studio.</p>
-<div class="stats"><div class="stat"><b>3x</b><span>faster: Gemma 4 E4B matched Qwen 27B</span></div><div class="stat"><b>100</b><span>graded items across 3 suites</span></div></div>
-<div class="links"><a class="btn primary" href="local-llm-bench.html">Model card</a><a class="btn" href="https://github.com/ovbrav/local-llm-bench">Code</a></div>
-</div>
-</section><section class="tile">
-<a href="prompttinker.html" class="tile-media"><video class="thumb" src="media/prompttinker.mp4" poster="media/prompttinker.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demo of prompttinker"></video></a>
-<div class="tile-body">
-<p class="eyebrow">AI tools</p>
-<h3><a href="prompttinker.html">PromptTinker</a></h3>
-<p>Turns rough ideas into strong prompts, offline, with zero dependencies. Try it in the browser.</p>
-<div class="stats"><div class="stat"><b>2.3 → 8.0</b><span>prompt score on held-out ideas</span></div><div class="stat"><b>0</b><span>dependencies</span></div></div>
-<div class="links"><a class="btn primary" href="prompttinker.html">Model card</a><a class="btn" href="https://github.com/ovbrav/prompttinker">Code</a><a class="btn" href="https://ovbrav.github.io/prompttinker/">Live demo</a></div>
-</div>
-</section></div>
-<h3 class="stack-title">How the counter-drone projects connect</h3>
-<div class="stack" aria-label="How the counter-drone projects connect">
-<div class="node"><a href="drone-synth.html">Synthetic data</a><small>Blender renders</small></div><span class="arrow">→</span>
-<div class="node"><a href="drone-detector.html">Camera detector</a><small>YOLO, in browser</small></div><span class="arrow">→</span>
-<div class="node"><a href="drone-tracker.html">Tracker + alerts</a><small>IDs, zones, events</small></div><span class="arrow">←</span>
-<div class="node"><a href="drone-audio.html">Microphone detector</a><small>CNN, in browser</small></div>
-<div class="node wide"><a href="drone-ops-assistant.html">Ops assistant</a><small>Local LLM answers FAA rule questions about the flight, with citations</small></div>
-</div>
-</section>
-<section class="principles"><h2>How I measure</h2><ul><li><b>Held-out tests.</b> Every headline number is on data that was never used for training or for choosing settings. Where I broke that rule, the card says so.</li><li><b>Controls.</b> A fair control run turned a would-be &quot;synthetic data works&quot; into an honest finding, and became a better detector.</li><li><b>Failure analysis.</b> Each card lists what the model gets wrong, with examples, not only what it gets right.</li><li><b>License honesty.</b> Ultralytics YOLO is AGPL-3.0 and ESC-50 is non-commercial. The cards say what that means for reuse.</li><li><b>Local first.</b> Training, benchmarks and the LLM assistant run on my own Mac Studio, not paid cloud GPUs.</li></ul></section>
+<section class="writing"><h2>Writing</h2><ul><li><a href="https://github.com/ovbrav/drone-surveillance-law-brief">Drone surveillance law in the US: a brief for builders of aerial AI</a><br><span>Whether a police drone over your backyard is a search: the flyover cases, newer digital-privacy rulings, FAA rules and state laws, and what they mean for people building aerial AI.</span></li></ul></section>
+<section class="principles"><h2>How I measure</h2><ul><li><b>Held-out tests.</b> Every headline number is on data that was never used for training or for choosing settings. Where I broke that rule, the card says so.</li><li><b>Adaptive attacks.</b> A defense is only tested once someone tries to beat it on purpose, so the injection guard is attacked with attacks written against it.</li><li><b>Failure analysis.</b> Each card lists what the model gets wrong, with examples, not only what it gets right.</li><li><b>License honesty.</b> Ultralytics YOLO is AGPL-3.0 and several datasets are research-only. The cards say what that means for reuse.</li><li><b>Local first.</b> Training, benchmarks and the agents&#x27; language models run on my own Mac Studio, not paid cloud GPUs.</li></ul></section>
 </main>
 <footer><div class="wrap">Built and measured by Oliver. Source for this site: <a href="https://github.com/ovbrav/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
 </body>

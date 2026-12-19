@@ -4,7 +4,7 @@ tagline: A small YOLO model that finds drones in photos and video, running in th
 repo: https://github.com/ovbrav/drone-detector
 demo: https://huggingface.co/spaces/ovbrav/drone-detector
 media: drone-detector
-shelf: Counter-drone stack
+shelf: Part of flagship 1 · Counter-drone tracking
 ---
 
 ## At a glance
@@ -51,7 +51,7 @@ Default confidence 0.25, on images never used for training or tuning.
 **What changed between versions.** v1 had only ever seen images with drones in them and called 69%
 of bird, plane and kite photos a drone. Adding drone-free photos to training (v2) cut that to 19%.
 v3 is v2 trained 10 more epochs on the same data: early stopping had ended v2 too soon. I found this
-by running a proper control for my [synthetic data experiment](drone-synth.html).
+by running a proper control for my [synthetic data experiment](https://github.com/ovbrav/drone-synth).
 
 **Leakage check.** Many dataset images are neighbouring frames of the same video. 9% of test images
 have a near-copy in training (perceptual hash). Without them, v3 scores 95.4% precision and 92.7%

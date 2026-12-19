@@ -3,7 +3,7 @@ title: Drone Tracker
 tagline: A mini counter-drone console that tracks every drone with its own ID and raises zone alerts.
 repo: https://github.com/ovbrav/drone-tracker
 media: drone-tracker
-shelf: Counter-drone stack
+shelf: Part of flagship 1 · Counter-drone tracking
 ---
 
 ## At a glance
