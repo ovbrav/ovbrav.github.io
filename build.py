@@ -19,7 +19,7 @@ FEATURED = [
     ("thermal-drone-tracker", "Counter-drone tracking", [
         ("71.02", "mSA on Anti-UAV410, above every published result found using the standard protocol (MCATrack 69.18)"),
         ("43.07", "mSA on CST, trained only on Anti-UAV410 (comparable trackers: about 31)"),
-        ("0 / 94,711", "frames differ between the C++ edge build and Python"),
+        ("3.8 fps", "end to end on 6 CPU threads in the C++ build (8 fps detector at 672 px), same answers as Python"),
     ], [("C++ edge build", "https://github.com/ovbrav/thermal-drone-tracker/tree/main/cpp"),
         ("Camera detector + live demo", "drone-detector.html"),
         ("Tracking console", "drone-tracker.html")]),

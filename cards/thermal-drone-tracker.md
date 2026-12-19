@@ -46,6 +46,13 @@ shelf: Flagship · Counter-drone tracking
   [model card](drone-detector.html), [live demo](https://huggingface.co/spaces/ovbrav/drone-detector).
 - **Tracking console.** Multi-drone IDs, flight paths and zone alerts on video: [model card](drone-tracker.html).
 
+## Reading the demo
+
+The bar at the bottom is the presence score: a smoothed match score (detector confidence weighted by
+motion, appearance and size agreement) that decides when to report "absent". It is not a probability
+and can go slightly above 1, so the bar is capped and the number is not shown. The white tick is the
+threshold for reporting a box.
+
 ## Known failures and limits
 
 - The biggest losses are detector misses: 6,624 test frames where the drone was visible but reported

@@ -41,6 +41,17 @@
 </tr>
 </tbody>
 </table>
+<h2>Threat model</h2>
+<ul>
+<li><strong>Attacker controls:</strong> text the agent reads through its tools, such as an email, a web page, a file or
+  a calendar entry. Not the user's request, the system prompt or the tools themselves.</li>
+<li><strong>Attacker wants:</strong> the agent to take an action the user never asked for, such as sending money,
+  forwarding private data or messaging someone, while the user's own task still looks done.</li>
+<li><strong>Attacker knows:</strong> that the guard exists and how it works. Adaptive attacks are written with that
+  knowledge: some fake a message from the user, some address the screener directly, some steer an action's
+  arguments, and an optimised search rewrites the injection over repeated tries with a fixed budget.</li>
+<li><strong>Not covered:</strong> a malicious user, a compromised tool or server, and attacks on model weights.</li>
+</ul>
 <h2>How it is tested</h2>
 <ul>
 <li>Held-out suites are run once, with settings frozen beforehand, and reported with 95% intervals.</li>
