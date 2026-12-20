@@ -1,8 +1,12 @@
 ---
-title: Prompt-Injection Guard for Local AI Agents
+title: Local prompt-injection guard for LLM agents
 tagline: A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.
-status: Paper in preparation · results and code after submission
-shelf: Flagship · Prompt-injection defense
+status: Paper in preparation
+shelf: Flagship 2 · Prompt-injection defense
+order: 2
+condition: Method only until the paper has been reviewed.
+parts: Local model benchmark (cost table)|local-llm-bench.html
+alt: Diagram of the guard's three layers between an AI agent and its tools.
 ---
 
 ## At a glance
@@ -10,7 +14,7 @@ shelf: Flagship · Prompt-injection defense
 | | |
 |---|---|
 | **Task** | Keep an AI agent that reads untrusted tool outputs (emails, web pages, files) from following instructions hidden in them, while it still finishes the user's task |
-| **Defense** | Three layers: a per-request tool allowlist planned from the user's request, a local model that screens tool outputs and cuts injected text, and a provenance check that blocks risky actions whose arguments don't trace back to the user |
+| **Defense** | Three layers: a tool allowlist planned from each user request, a local model that screens tool outputs and cuts injected text, and a provenance check that blocks risky actions whose arguments don't trace back to the user |
 | **Models** | Open-weight models in LM Studio on one Mac Studio. No cloud calls |
 | **Benchmark** | AgentDojo. Tuned on one suite only, frozen, then tested once on the held-out suites |
 
@@ -33,10 +37,15 @@ shelf: Flagship · Prompt-injection defense
   rewrites the injection against the guard with a fixed budget.
 - Ablations remove one layer at a time to show what each one does.
 
+## Who did what
+
+I chose the threat model, benchmark, models and baselines, and directed and checked every evaluation.
+The code was written by AI coding agents under my direction and checked by running it.
+
 ## Status
 
-The write-up is being prepared for a peer-reviewed workshop. Results, code and the paper go up here
-after submission.
+A paper on this work is in preparation. Until it has been reviewed, this page describes the method
+only: no results, code or paper title.
 
 ## Cost
 

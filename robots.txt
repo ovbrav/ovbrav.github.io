@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ovbrav.github.io/sitemap.xml

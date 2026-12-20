@@ -1,10 +1,12 @@
 ---
-title: Drone Detector
+title: Drone detector
 tagline: A small YOLO model that finds drones in photos and video, running in the browser.
 repo: https://github.com/ovbrav/drone-detector
 demo: https://huggingface.co/spaces/ovbrav/drone-detector
 media: drone-detector
 shelf: Part of flagship 1 · Counter-drone tracking
+caption: The detector on drone photos and video in the browser. No sound.
+alt: Browser demo of the drone detector with boxes on drones.
 ---
 
 ## At a glance
@@ -58,7 +60,7 @@ have a near-copy in training (perceptual hash). Without them, v3 scores 95.4% pr
 recall, so leakage is not inflating the numbers. 40 drone-free test photos hash-matched training
 skies; with those left out, v3's false-alarm rate is 4.0%.
 
-## Known failures and limits
+## Honest limits
 
 - **Airliners seen from below** are the most common false alarm, likely because the dataset includes
   fixed-wing military UAVs that look like small planes.

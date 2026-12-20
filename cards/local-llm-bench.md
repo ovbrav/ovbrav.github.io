@@ -1,9 +1,11 @@
 ---
-title: local-llm-bench
+title: Local LLM benchmark
 tagline: Which local model should I actually use? A benchmark of coding, reasoning and prompt writing on my Mac Studio.
 repo: https://github.com/ovbrav/local-llm-bench
 media: local-llm-bench
 shelf: Part of flagship 2 · Prompt-injection defense
+caption: The benchmark scoring local models in the terminal. No sound.
+alt: Terminal output of the local model benchmark.
 ---
 
 ## At a glance
@@ -47,7 +49,7 @@ with small samples.
   to have exactly one solution.
 - Confidence intervals (Wilson) are shown, and gaps are only called real when they don't overlap much.
 
-## Known failures and limits
+## Honest limits
 
 - 30 to 40 items per suite: a 10-point gap can be noise.
 - One run at temperature 0, so run-to-run variation isn't measured.

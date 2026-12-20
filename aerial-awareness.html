@@ -3,29 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aerial Awareness: Thermal Search and Rescue: model card · Oliver</title>
-<meta name="description" content="Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.">
-<meta property="og:title" content="Aerial Awareness: Thermal Search and Rescue: model card · Oliver">
-<meta property="og:description" content="Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.">
-<meta name="theme-color" content="#07090d">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23ff8a3d' stroke-width='3'/><circle cx='16' cy='16' r='3.5' fill='%23ff8a3d'/></svg>">
+<meta name="color-scheme" content="light dark">
+<title>Thermal search-and-rescue person detection · Oliver</title>
+<meta name="description" content="0.842 person AP50 with whole capture days held out (3 folds pooled). Finds people in thermal drone video, turns detections into alarms tied to places on th">
+<link rel="canonical" href="https://ovbrav.github.io/aerial-awareness.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Thermal search-and-rescue person detection · Oliver">
+<meta property="og:description" content="0.842 person AP50 with whole capture days held out (3 folds pooled). Finds people in thermal drone video, turns detections into alarms tied to places on th">
+<meta property="og:url" content="https://ovbrav.github.io/aerial-awareness.html">
+<meta property="og:image" content="https://ovbrav.github.io/og/aerial-awareness.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thermal search-and-rescue person detection · Oliver">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
 </head>
-<body class="sub">
-<div class="bg" aria-hidden="true"></div>
-<header class="top"><div class="wrap"><a class="brand" href="./"><svg class='logo' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='11' fill='none' stroke='currentColor' stroke-width='2.5'/><path d='M16 1v7M16 24v7M1 16h7M24 16h7' stroke='currentColor' stroke-width='2.5'/><circle cx='16' cy='16' r='3' fill='currentColor'/></svg><span>Oliver</span></a><nav><a href="./#flagships">Projects</a><a href="./#writing">Writing</a><a href="./#method">Method</a><a class="gh" href="https://github.com/ovbrav"><svg viewBox='0 0 16 16' aria-hidden='true'><path fill='currentColor' d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/></svg><span>GitHub</span></a></nav></div></header>
-<main class="card-page">
-<section class="card-hero"><div class="wrap narrow">
-<a class="back" href="./">← All projects</a>
-<p class="eyebrow">Flagship · Thermal search and rescue · Model card</p>
-<h1>Aerial Awareness: Thermal Search and Rescue</h1>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="./">Oliver</a><nav aria-label="Main"><a href="./#projects">Projects</a><a href="./#writing">Writing</a><a href="https://github.com/ovbrav">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap">
+<p class="back"><a href="./">← All projects</a></p>
+<p class="eyebrow">Flagship 3 · Thermal search and rescue</p>
+<h1>Thermal search-and-rescue person detection</h1>
 <p class="lede">Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.</p>
-<div class="links"><a class="btn" href="https://github.com/ovbrav/aerial-awareness"><svg viewBox='0 0 16 16' aria-hidden='true'><path fill='currentColor' d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/></svg> Code</a></div>
-</div></section>
-<div class="wrap narrow">
-<div class="frame"><img class="media" src="media/aerial-awareness.jpg" alt="Sample output of aerial-awareness" loading="lazy"></div>
+<p><span class="chip ok">Held-out test</span></p>
+<p class="linkrow"><a href="https://github.com/ovbrav/aerial-awareness">Code</a></p>
+<figure><img src="media/aerial-awareness-still.webp" width="960" height="768" alt="Thermal drone image with green boxes and confidence scores on detected people."><figcaption>Detections on a HIT-UAV thermal frame.</figcaption></figure>
+<div class="stat"><b>0.842</b><span>person AP50 with whole capture days held out (3 folds pooled)</span><p class="cond">95% interval 0.785 to 0.880, whole flights resampled. Alarms are tied to places on the ground, never to people.</p></div>
 <article class="prose"><h2>At a glance</h2>
 <table>
 
@@ -61,8 +70,8 @@ are keyed to map positions rather than track ids, and no drone is ever given a m
 <table>
 <thead>
 <tr>
-<th>Test</th>
-<th>Person AP50 [95% interval, whole flights resampled]</th>
+<th scope="col">Test</th>
+<th scope="col">Person AP50 [95% interval, whole flights resampled]</th>
 </tr>
 </thead>
 <tbody>
@@ -88,13 +97,15 @@ are keyed to map positions rather than track ids, and no drone is ever given a m
 down in the repo before it ran. The AIResQ paper scores whole frames resized to 640x512, so the
 whole-frame 0.310 is the comparable number: detectors trained on HIT-UAV scored 0.12 to 0.22 there,
 and detectors trained on AIResQ itself 0.55.</p>
+<h2>Who did what</h2>
+<p>I chose the datasets, splits, metrics and baselines, and directed and checked every evaluation. The code was written by AI coding agents under my direction and checked by running it against held-out data and the official scoring code.</p>
 <h2>A negative result, reported</h2>
 <p>A frozen "fix list" (more thermal datasets, tiled training, photometric augmentation) was meant to close
 the gap on real rescue footage. On the stand-in set used to choose, it barely beat the first model and
 stayed well below the simpler HIT-UAV-only model, so the simpler model shipped. On the real footage the
 picture was mixed (the fix-list model did best on WiSARD, 0.454) with heavily overlapping intervals,
 and the choice was not changed after looking.</p>
-<h2>Known failures and limits</h2>
+<h2>Honest limits</h2>
 <ul>
 <li>Trained on a campus and on savanna. Two thirds of AIResQ's people are under 16 px, and WiSARD's
   misses are oblique, close-range views.</li>
@@ -106,9 +117,10 @@ and the choice was not changed after looking.</p>
 <a href="https://github.com/ovbrav/aerial-awareness">README</a>.</p></article>
 </div>
 </main>
-<footer><div class="wrap foot">
-<div><a class="brand" href="./"><svg class='logo' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='11' fill='none' stroke='currentColor' stroke-width='2.5'/><path d='M16 1v7M16 24v7M1 16h7M24 16h7' stroke='currentColor' stroke-width='2.5'/><circle cx='16' cy='16' r='3' fill='currentColor'/></svg><span>Oliver</span></a><p>Built and measured by Oliver. Every number on this site comes from a held-out test described in its model card.</p></div>
-<div class="foot-links"><a href="https://github.com/ovbrav">GitHub</a><a href="https://github.com/ovbrav/ovbrav.github.io">Source for this site</a></div>
+<footer><div class="wrap">
+<p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
+<p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
+<p class="small">Last updated December 20, 2026. No cookies or trackers.</p>
 </div></footer>
 </body>
 </html>

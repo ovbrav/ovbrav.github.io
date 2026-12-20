@@ -1,9 +1,11 @@
 ---
-title: Drone Tracker
+title: Drone tracking console
 tagline: A mini counter-drone console that tracks every drone with its own ID and raises zone alerts.
 repo: https://github.com/ovbrav/drone-tracker
 media: drone-tracker
 shelf: Part of flagship 1 · Counter-drone tracking
+caption: Each drone keeps its own ID, with flight paths and zone alerts. No sound.
+alt: Tracking console with drones, their IDs and flight paths.
 ---
 
 ## At a glance
@@ -46,7 +48,7 @@ tuned on 12 *different* videos.
 | Same shot at 640 px input | 4 | 0 | 0% |
 | No drone, a hawk attacks the camera | 0 | 0 false tracks | n/a |
 
-## Known failures and limits
+## Honest limits
 
 - **Detector recall is the ceiling.** On the synthetic test only 63% of drone boxes are found; tracking
   can't recover a drone the detector never sees.

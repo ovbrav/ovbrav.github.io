@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>.m{stroke:#A64B00;fill:none}.d{fill:#A64B00}
+@media (prefers-color-scheme:dark){.m{stroke:#FFA24D}.d{fill:#FFA24D}}</style>
+<circle class="m" cx="16" cy="16" r="10.5" stroke-width="3"/><path class="m" d="M16 1v7M16 24v7M1 16h7M24 16h7" stroke-width="3"/><circle class="d" cx="16" cy="16" r="3.5"/></svg>

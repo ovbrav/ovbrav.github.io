@@ -1,9 +1,19 @@
 ---
-title: Thermal Counter-Drone Tracker
+title: Thermal counter-drone tracker
 tagline: Tracks a drone a few pixels wide in thermal video, says "absent" when it leaves view, and re-acquires it.
 repo: https://github.com/ovbrav/thermal-drone-tracker
 media: thermal-drone-tracker
-shelf: Flagship · Counter-drone tracking
+shelf: Flagship 1 · Counter-drone tracking
+order: 1
+status: Held-out test
+headline: 71.02
+headline_label: mSA (mean state accuracy) on the Anti-UAV410 test set
+condition: Official split and toolkit, one test run, settings frozen on validation. Above every published result I found that uses the standard protocol.
+second: 43.07 mSA on CST Anti-UAV, trained only on Anti-UAV410 (comparable trackers: about 31)
+extra: Includes a C++ and ONNX Runtime CPU build whose results match Python on all 94,711 validation frames.
+alt: Thermal frame from an Anti-UAV410 test video: the tracker's small green box on a drone at the edge of a cloud.
+caption: Anti-UAV410 test video: the tracker reports ABSENT while the drone is hidden and re-acquires it when it reappears. 15 s, no sound.
+parts: C++ edge build|https://github.com/ovbrav/thermal-drone-tracker/tree/main/cpp;;Camera detector + live demo|drone-detector.html;;Tracking console|drone-tracker.html
 ---
 
 ## At a glance
@@ -36,6 +46,22 @@ shelf: Flagship · Counter-drone tracking
   frame and nothing was tuned on CST. The fairest comparison is the CST paper's own trackers trained on
   Anti-UAV410 only (30.95 and 30.96).
 
+## Compared with published trackers
+
+| Tracker | Anti-UAV410 SA | Source |
+|---|---|---|
+| **This project** | **71.02** | Official toolkit, test split, one run |
+| MCATrack (ICCV 2025) | 69.18 | [Zhang et al., ICCV 2025, Table 4](https://openaccess.thecvf.com/content/ICCV2025/papers/Zhang_Tracking_Tiny_Drones_against_Clutter_Large-Scale_Infrared_Benchmark_with_Motion-Centric_ICCV_2025_paper.pdf) |
+| SiamDT | 68.19 | Re-scored from its released results with the official code (67.69 in its paper) |
+| Not compared: SiamDFF | 72.1 | Split and protocol not stated; its baselines score far below their standard numbers |
+
+Literature searched through December 2026; not exhaustive. If I missed a result, please
+[open an issue](https://github.com/ovbrav/thermal-drone-tracker/issues).
+
+## Who did what
+
+I chose the datasets, splits, metrics and baselines, and directed and checked every evaluation. The code was written by AI coding agents under my direction and checked by running it against held-out data and the official scoring code.
+
 ## Parts of this project
 
 - **C++ edge build.** The whole tracker in C++17 with the detector in ONNX Runtime on the CPU, no Python at run time.
@@ -53,7 +79,7 @@ motion, appearance and size agreement) that decides when to report "absent". It 
 and can go slightly above 1, so the bar is capped and the number is not shown. The white tick is the
 threshold for reporting a box.
 
-## Known failures and limits
+## Honest limits
 
 - The biggest losses are detector misses: 6,624 test frames where the drone was visible but reported
   absent, and 6,081 with the box on clutter.

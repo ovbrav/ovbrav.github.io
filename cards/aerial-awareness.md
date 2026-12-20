@@ -1,9 +1,16 @@
 ---
-title: Aerial Awareness: Thermal Search and Rescue
+title: Thermal search-and-rescue person detection
 tagline: Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.
 repo: https://github.com/ovbrav/aerial-awareness
 media: aerial-awareness
-shelf: Flagship · Thermal search and rescue
+shelf: Flagship 3 · Thermal search and rescue
+order: 3
+status: Held-out test
+headline: 0.842
+headline_label: person AP50 with whole capture days held out (3 folds pooled)
+condition: 95% interval 0.785 to 0.880, whole flights resampled. Alarms are tied to places on the ground, never to people.
+alt: Thermal drone image with green boxes and confidence scores on detected people.
+caption: Detections on a HIT-UAV thermal frame.
 ---
 
 ## At a glance
@@ -38,6 +45,10 @@ down in the repo before it ran. The AIResQ paper scores whole frames resized to 
 whole-frame 0.310 is the comparable number: detectors trained on HIT-UAV scored 0.12 to 0.22 there,
 and detectors trained on AIResQ itself 0.55.
 
+## Who did what
+
+I chose the datasets, splits, metrics and baselines, and directed and checked every evaluation. The code was written by AI coding agents under my direction and checked by running it against held-out data and the official scoring code.
+
 ## A negative result, reported
 
 A frozen "fix list" (more thermal datasets, tiled training, photometric augmentation) was meant to close
@@ -46,7 +57,7 @@ stayed well below the simpler HIT-UAV-only model, so the simpler model shipped. 
 picture was mixed (the fix-list model did best on WiSARD, 0.454) with heavily overlapping intervals,
 and the choice was not changed after looking.
 
-## Known failures and limits
+## Honest limits
 
 - Trained on a campus and on savanna. Two thirds of AIResQ's people are under 16 px, and WiSARD's
   misses are oblique, close-range views.
