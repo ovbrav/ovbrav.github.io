@@ -49,7 +49,14 @@ PRINCIPLES = [
     ("Local first", "Training, benchmarks and the agents' language models run on my own Mac Studio, not paid cloud GPUs."),
 ]
 
-CSS_VERSION = "3"
+# Hero strip: headline numbers repeated from FEATURED, same wording.
+HERO_STATS = [
+    ("71.02", "mSA on Anti-UAV410, above every published result found using the standard protocol"),
+    ("43.07", "mSA on CST, trained only on Anti-UAV410"),
+    ("0.84", "person AP50 with whole capture days held out"),
+]
+
+CSS_VERSION = "4"
 
 
 def parse(path):
@@ -61,8 +68,19 @@ def parse(path):
     return meta
 
 
+LOGO = ("<svg class='logo' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='11' fill='none' stroke='currentColor' stroke-width='2.5'/>"
+        "<path d='M16 1v7M16 24v7M1 16h7M24 16h7' stroke='currentColor' stroke-width='2.5'/><circle cx='16' cy='16' r='3' fill='currentColor'/></svg>")
+GH_ICON = ("<svg viewBox='0 0 16 16' aria-hidden='true'><path fill='currentColor' d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 "
+           "0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 "
+           "2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 "
+           "2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 "
+           "1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/></svg>")
+
+
 def page(title, description, body, home=False):
-    nav_home = "" if home else '<a href="./">← All projects</a>'
+    prefix = "" if home else "./"
+    nav = (f'<a href="{prefix}#flagships">Projects</a><a href="{prefix}#writing">Writing</a>'
+           f'<a href="{prefix}#method">Method</a><a class="gh" href="{GITHUB}">{GH_ICON}<span>GitHub</span></a>')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,13 +90,20 @@ def page(title, description, body, home=False):
 <meta name="description" content="{html.escape(description)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
+<meta name="theme-color" content="#07090d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={CSS_VERSION}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%232563eb' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%232563eb'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23ff8a3d' stroke-width='3'/><circle cx='16' cy='16' r='3.5' fill='%23ff8a3d'/></svg>">
 </head>
-<body>
-<header class="top"><div class="wrap"><a class="brand" href="./">{NAME}</a><nav>{nav_home}<a href="{GITHUB}">GitHub</a></nav></div></header>
+<body class="{'home' if home else 'sub'}">
+<div class="bg" aria-hidden="true"></div>
+<header class="top"><div class="wrap"><a class="brand" href="./">{LOGO}<span>{NAME}</span></a><nav>{nav}</nav></div></header>
 {body}
-<footer><div class="wrap">Built and measured by {NAME}. Source for this site: <a href="{GITHUB}/ovbrav.github.io">ovbrav.github.io</a>.</div></footer>
+<footer><div class="wrap foot">
+<div><a class="brand" href="./">{LOGO}<span>{NAME}</span></a><p>Built and measured by {NAME}. Every number on this site comes from a held-out test described in its model card.</p></div>
+<div class="foot-links"><a href="{GITHUB}">GitHub</a><a href="{GITHUB}/ovbrav.github.io">Source for this site</a></div>
+</div></footer>
 </body>
 </html>
 """
@@ -97,9 +122,9 @@ def media(slug, cls="media"):
 def links(meta, card=True):
     out = []
     if card:
-        out.append(f'<a class="btn primary" href="{meta["slug"]}.html">Model card</a>')
+        out.append(f'<a class="btn primary" href="{meta["slug"]}.html">Model card <span aria-hidden="true">→</span></a>')
     if meta.get("repo"):
-        out.append(f'<a class="btn" href="{meta["repo"]}">Code</a>')
+        out.append(f'<a class="btn" href="{meta["repo"]}">{GH_ICON} Code</a>')
     elif meta.get("status"):
         out.append(f'<span class="note">{html.escape(meta["status"])}</span>')
     if meta.get("demo"):
@@ -111,17 +136,19 @@ def build_card(meta):
     body_html = markdown.markdown(meta["body"], extensions=["tables"])
     # Two-column "At a glance" tables have an empty header row; drop it.
     body_html = re.sub(r"<thead>\s*<tr>\s*<th></th>\s*<th></th>\s*</tr>\s*</thead>", "", body_html)
-    extra = ""
-    if meta["slug"] == "drone-synth":
-        extra = '<img class="media" src="media/drone-synth-results.png" alt="Results chart" loading="lazy">'
-    body = f"""<main class="wrap card-page">
+    visual = media(meta["slug"]) or panel(meta["slug"])
+    body = f"""<main class="card-page">
+<section class="card-hero"><div class="wrap narrow">
+<a class="back" href="./">← All projects</a>
 <p class="eyebrow">{html.escape(meta["shelf"])} · Model card</p>
 <h1>{html.escape(meta["title"])}</h1>
 <p class="lede">{html.escape(meta["tagline"])}</p>
 <div class="links">{links(meta, card=False)}</div>
-{media(meta["slug"]) or panel(meta["slug"])}
-{extra}
+</div></section>
+<div class="wrap narrow">
+<div class="frame">{visual}</div>
 <article class="prose">{body_html}</article>
+</div>
 </main>"""
     (ROOT / f'{meta["slug"]}.html').write_text(
         page(f'{meta["title"]}: model card · {NAME}', meta["tagline"], body), encoding="utf-8")
@@ -150,33 +177,46 @@ def build_index(cards):
         visual = media(slug, "thumb") or panel(slug)
         parts_html = ""
         if parts:
-            parts_html = '<p class="parts"><span>Includes</span>' + "".join(
-                f'<a href="{href}">{html.escape(t)}</a>' for t, href in parts) + "</p>"
-        featured += f"""<section class="feature">
-<a href="{slug}.html" class="feature-media">{visual}</a>
+            parts_html = '<div class="parts"><span>Includes</span>' + "".join(
+                f'<a href="{href}">{html.escape(t)}</a>' for t, href in parts) + "</div>"
+        featured += f"""<article class="feature{' flip' if n % 2 == 0 else ''}">
+<a href="{slug}.html" class="frame feature-media" aria-label="{html.escape(meta["title"])} model card">{visual}</a>
 <div class="feature-body">
-<p class="badge">Flagship {n} · {html.escape(label)}</p>
+<p class="kicker"><span class="num">{n:02d}</span>{html.escape(label)}</p>
 <h3><a href="{slug}.html">{html.escape(meta["title"])}</a></h3>
-<p>{html.escape(meta["tagline"])}</p>
-<div class="stats three">{stats_html(stats)}</div>
+<p class="tagline">{html.escape(meta["tagline"])}</p>
+<div class="stats">{stats_html(stats)}</div>
 {parts_html}
 <div class="links">{links(meta)}</div>
 </div>
-</section>"""
+</article>"""
 
-    writing = "".join(f'<li><a href="{href}">{html.escape(t)}</a><br><span>{html.escape(d)}</span></li>' for t, href, d in WRITING)
-    principles = "".join(f"<li><b>{html.escape(t)}.</b> {html.escape(d)}</li>" for t, d in PRINCIPLES)
-    body = f"""<main class="wrap">
-<section class="hero">
-<h1>Thermal drone AI and agent security, measured honestly.</h1>
+    writing = "".join(f'<a class="write-card" href="{href}"><span class="kicker">Policy brief</span><b>{html.escape(t)}</b>'
+                      f'<span class="desc">{html.escape(d)}</span><span class="go">Read on GitHub →</span></a>' for t, href, d in WRITING)
+    principles = "".join(f'<div class="principle"><span class="num">{i:02d}</span><b>{html.escape(t)}</b><p>{html.escape(d)}</p></div>'
+                         for i, (t, d) in enumerate(PRINCIPLES, 1))
+    strip = "".join(f'<div><b>{html.escape(v)}</b><span>{html.escape(k)}</span></div>' for v, k in HERO_STATS)
+    body = f"""<main>
+<section class="hero"><div class="wrap">
+<p class="pill"><span class="dot"></span>Thermal vision · Counter-drone · Agent security</p>
+<h1>Thermal drone AI and agent security, <span class="grad">measured honestly.</span></h1>
 <p class="lede">I'm {NAME}, a student building machine-learning projects end to end, trained on my own Mac Studio and tested
 on held-out data. Every project has a model card that says how it was tested and where it fails.</p>
-</section>
-<section id="flagships">
+<div class="links"><a class="btn primary" href="#flagships">See the flagships <span aria-hidden="true">↓</span></a><a class="btn" href="{GITHUB}">{GH_ICON} GitHub</a></div>
+<div class="strip">{strip}</div>
+</div></section>
+<section id="flagships" class="section"><div class="wrap">
+<div class="section-head"><p class="kicker">Flagship projects</p><h2>Three projects, each tested on data it never saw.</h2></div>
 <div class="features">{featured}</div>
-</section>
-<section class="writing"><h2>Writing</h2><ul>{writing}</ul></section>
-<section class="principles"><h2>How I measure</h2><ul>{principles}</ul></section>
+</div></section>
+<section id="writing" class="section"><div class="wrap">
+<div class="section-head"><p class="kicker">Writing</p><h2>Law and policy for aerial AI</h2></div>
+{writing}
+</div></section>
+<section id="method" class="section"><div class="wrap">
+<div class="section-head"><p class="kicker">Method</p><h2>How I measure</h2></div>
+<div class="principles">{principles}</div>
+</div></section>
 </main>"""
     (ROOT / "index.html").write_text(
         page(f"{NAME} · Thermal drone AI and agent security",
