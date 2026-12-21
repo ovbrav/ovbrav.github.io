@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td><strong>Model</strong></td>
-<td>RF-DETR Large (Apache-2.0), fine-tuned at 896 px. Deployed: <code>hituav_only</code>, picked on a separate stand-in set before the rescue-footage test</td>
+<td>RF-DETR Large (Apache-2.0), fine-tuned at 896 px. Deployed: <code>hituav_only</code>, picked on a separate stand-in set before the final rescue-footage run</td>
 </tr>
 <tr>
 <td><strong>Pipeline</strong></td>
@@ -93,8 +93,10 @@ are keyed to map positions rather than track ids, and no drone is ever given a m
 </tr>
 </tbody>
 </table>
-<p>The rescue-footage numbers come from one scoring run, with tile size, model and thresholds written
-down in the repo before it ran. The AIResQ paper scores whole frames resized to 640x512, so the
+<p>The rescue-footage numbers come from one scoring run, with tile size, model and thresholds chosen on a
+separate set and written down in the repo before it ran. It was not a blind test: earlier scores of the same
+model on both rescue sets (0.310 on whole frames, 0.447 with slightly larger tiles) had been seen a day before
+that choice. The AIResQ paper scores whole frames resized to 640x512, so the
 whole-frame 0.310 is the comparable number: detectors trained on HIT-UAV scored 0.12 to 0.22 there,
 and detectors trained on AIResQ itself 0.55.</p>
 <h2>Who did what</h2>
@@ -107,7 +109,7 @@ picture was mixed (the fix-list model did best on WiSARD, 0.454) with heavily ov
 and the choice was not changed after looking.</p>
 <h2>Honest limits</h2>
 <ul>
-<li>Trained on a campus and on savanna. Two thirds of AIResQ's people are under 16 px, and WiSARD's
+<li>Trained on footage of one campus. Two thirds of AIResQ's people are under 16 px, and WiSARD's
   misses are oblique, close-range views.</li>
 <li>At 1 false box per 10 frames, only about 1 person in 4 is found on real rescue footage.</li>
 <li>The multi-drone search planner is tested in simulation only, and its results are marked as such.</li>
@@ -120,7 +122,7 @@ and the choice was not changed after looking.</p>
 <footer><div class="wrap">
 <p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
-<p class="small">Last updated December 20, 2026. No cookies or trackers.</p>
+<p class="small">Last updated December 21, 2026. No cookies or trackers.</p>
 </div></footer>
 </body>
 </html>

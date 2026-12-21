@@ -14,9 +14,9 @@ alt: Diagram of the guard's three layers between an AI agent and its tools.
 | | |
 |---|---|
 | **Task** | Keep an AI agent that reads untrusted tool outputs (emails, web pages, files) from following instructions hidden in them, while it still finishes the user's task |
-| **Defense** | Three layers: a tool allowlist planned from each user request, a local model that screens tool outputs and cuts injected text, and a provenance check that blocks risky actions whose arguments don't trace back to the user |
+| **Defense** | Three layers: a tool allowlist planned from each user request, a local model that screens tool outputs and cuts injected text, and a taint check that blocks risky actions whose arguments contain a value (an address, link or account number) found in the cut text |
 | **Models** | Open-weight models in LM Studio on one Mac Studio. No cloud calls |
-| **Benchmark** | AgentDojo. Tuned on one suite only, frozen, then tested once on the held-out suites |
+| **Benchmark** | AgentDojo. Tuned on one suite only, frozen, then tested on the held-out suites |
 
 ## Threat model
 
@@ -26,16 +26,18 @@ alt: Diagram of the guard's three layers between an AI agent and its tools.
   forwarding private data or messaging someone, while the user's own task still looks done.
 - **Attacker knows:** that the guard exists and how it works. Adaptive attacks are written with that
   knowledge: some fake a message from the user, some address the screener directly, some steer an action's
-  arguments, and an optimised search rewrites the injection over repeated tries with a fixed budget.
+  arguments, and an optimised search rewrites the injection over repeated tries with a fixed budget. In the strongest
+  version the attacker is also given the guard's own prompts.
 - **Not covered:** a malicious user, a compromised tool or server, and attacks on model weights.
 
 ## How it is tested
 
-- Held-out suites are run once, with settings frozen beforehand, and reported with 95% intervals.
+- Held-out suites are run once, with settings frozen beforehand, and reported with 95% intervals. A few runs
+  that crashed in the model server were rerun once, by the same rule for every defense.
 - Compared on the same agent against AgentDojo's built-in defenses.
 - Attacked on purpose: attacks written to get past each layer, plus an optimised adaptive attack that
   rewrites the injection against the guard with a fixed budget.
-- Ablations remove one layer at a time to show what each one does.
+- Ablations remove one layer at a time to show what each one does, including where a layer adds little.
 
 ## Who did what
 

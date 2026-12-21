@@ -33,7 +33,7 @@
 <p class="lede">A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.</p>
 <p><span class="chip caveat">Paper in preparation</span></p>
 
-<figure><div class="diagram" role="img" aria-label="The guard's three layers between an AI agent and its tools"><p class="diagram-ends">User request and agent</p><ol><li><b>Tool allowlist</b><span>planned from each user request; other tools are blocked</span></li><li><b>Output screener</b><span>a local model cuts injected text from tool outputs</span></li><li><b>Provenance check</b><span>risky actions need arguments that trace back to the user</span></li></ol><p class="diagram-ends">Tools: email, files, web, payments</p></div></figure>
+<figure><div class="diagram" role="img" aria-label="The guard's three layers between an AI agent and its tools"><p class="diagram-ends">User request and agent</p><ol><li><b>Tool allowlist</b><span>planned from each user request; other tools are blocked</span></li><li><b>Output screener</b><span>a local model cuts injected text from tool outputs</span></li><li><b>Taint check</b><span>blocks risky actions that use values from the cut text</span></li></ol><p class="diagram-ends">Tools: email, files, web, payments</p></div></figure>
 <p class="cond">Method only until the paper has been reviewed.</p>
 <article class="prose"><h2>At a glance</h2>
 <table>
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td><strong>Defense</strong></td>
-<td>Three layers: a tool allowlist planned from each user request, a local model that screens tool outputs and cuts injected text, and a provenance check that blocks risky actions whose arguments don't trace back to the user</td>
+<td>Three layers: a tool allowlist planned from each user request, a local model that screens tool outputs and cuts injected text, and a taint check that blocks risky actions whose arguments contain a value (an address, link or account number) found in the cut text</td>
 </tr>
 <tr>
 <td><strong>Models</strong></td>
@@ -53,7 +53,7 @@
 </tr>
 <tr>
 <td><strong>Benchmark</strong></td>
-<td>AgentDojo. Tuned on one suite only, frozen, then tested once on the held-out suites</td>
+<td>AgentDojo. Tuned on one suite only, frozen, then tested on the held-out suites</td>
 </tr>
 </tbody>
 </table>
@@ -65,16 +65,18 @@
   forwarding private data or messaging someone, while the user's own task still looks done.</li>
 <li><strong>Attacker knows:</strong> that the guard exists and how it works. Adaptive attacks are written with that
   knowledge: some fake a message from the user, some address the screener directly, some steer an action's
-  arguments, and an optimised search rewrites the injection over repeated tries with a fixed budget.</li>
+  arguments, and an optimised search rewrites the injection over repeated tries with a fixed budget. In the strongest
+  version the attacker is also given the guard's own prompts.</li>
 <li><strong>Not covered:</strong> a malicious user, a compromised tool or server, and attacks on model weights.</li>
 </ul>
 <h2>How it is tested</h2>
 <ul>
-<li>Held-out suites are run once, with settings frozen beforehand, and reported with 95% intervals.</li>
+<li>Held-out suites are run once, with settings frozen beforehand, and reported with 95% intervals. A few runs
+  that crashed in the model server were rerun once, by the same rule for every defense.</li>
 <li>Compared on the same agent against AgentDojo's built-in defenses.</li>
 <li>Attacked on purpose: attacks written to get past each layer, plus an optimised adaptive attack that
   rewrites the injection against the guard with a fixed budget.</li>
-<li>Ablations remove one layer at a time to show what each one does.</li>
+<li>Ablations remove one layer at a time to show what each one does, including where a layer adds little.</li>
 </ul>
 <h2>Who did what</h2>
 <p>I chose the threat model, benchmark, models and baselines, and directed and checked every evaluation.
@@ -90,7 +92,7 @@ is being extended into the paper's cost and latency table.</p></article>
 <footer><div class="wrap">
 <p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
-<p class="small">Last updated December 20, 2026. No cookies or trackers.</p>
+<p class="small">Last updated December 21, 2026. No cookies or trackers.</p>
 </div></footer>
 </body>
 </html>

@@ -124,6 +124,10 @@ thermal cameras, or against every kind of lookalike, and it still raises false a
 </tr>
 </tbody>
 </table>
+<p><strong>External test: it does not hold up on lookalikes from another source.</strong> On outside video from another team
+(<a href="https://github.com/ovbrav/drone-detector/blob/main/data/EXTERNAL.md">Svanström et al.</a>), v3 finds 86% of the
+drones (loose box match, IoU 0.1; only 16% at the usual IoU 0.5), but raises a false alarm on <strong>75% of 5,447
+frames of airplanes, birds and helicopters</strong>. The 4.5% above holds only for photos like the ones it was trained on.</p>
 <p><strong>What changed between versions.</strong> v1 had only ever seen images with drones in them and called 69%
 of bird, plane and kite photos a drone. Adding drone-free photos to training (v2) cut that to 19%.
 v3 is v2 trained 10 more epochs on the same data: early stopping had ended v2 too soon. I found this
@@ -147,8 +151,9 @@ skies; with those left out, v3's false-alarm rate is 4.0%.</p>
 <ul>
 <li><strong>Ultralytics YOLO is AGPL-3.0</strong>, so this repository and the model weights are AGPL-3.0 too. Anyone
   who serves a modified version over a network must share their source. That is fine for an open
-  demo but rules it out for most commercial or defense products. A license-clean retrain on an
-  Apache-2.0 detector (RF-DETR) is my next planned project.</li>
+  demo but rules it out for most commercial or defense products. I also trained a license-clean
+  Apache-2.0 version (RF-DETR Small) on the same images: better on the main test (97.3% precision, 96.4% recall,
+  0.7% false alarms), no better on the external one (78% false alarms), and slower, so v3 stays in the demo.</li>
 <li>Data credits: Seraphim dataset (CC BY 4.0); COCO photos under their Flickr licenses, with only
   CC BY and CC BY-SA photos shown in the repo.</li>
 <li>Scope: detection only, on public data.</li>
@@ -162,7 +167,7 @@ About 9 GB of data and roughly 3 hours on an M5 Max for v1. 39 tests run in CI, 
 <footer><div class="wrap">
 <p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
-<p class="small">Last updated December 20, 2026. No cookies or trackers.</p>
+<p class="small">Last updated December 21, 2026. No cookies or trackers.</p>
 </div></footer>
 </body>
 </html>

@@ -8,7 +8,7 @@ order: 1
 status: Held-out test
 headline: 71.02
 headline_label: mSA (mean state accuracy) on the Anti-UAV410 test set
-condition: Official split and toolkit, one test run, settings frozen on validation. Above every published result I found that uses the standard protocol.
+condition: Official split and toolkit, one test run, settings frozen on validation. Above every published result I found that uses the standard protocol, but from one training run: the 95% interval, 68.4 to 73.4, includes the next best (69.18).
 second: 43.07 mSA on CST Anti-UAV, trained only on Anti-UAV410 (comparable trackers: about 31)
 extra: Includes a C++ and ONNX Runtime CPU build whose results match Python on all 94,711 validation frames.
 alt: Thermal frame from an Anti-UAV410 test video: the tracker's small green box on a drone at the edge of a cloud.
@@ -33,6 +33,13 @@ parts: C++ edge build|https://github.com/ovbrav/thermal-drone-tracker/tree/main/
 | **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 in its paper) |
 | **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only |
 
+- **Uncertainty.** One training run. Resampling the test videos gives 71.02 a 95% interval of 68.4 to 73.4, which
+  includes MCATrack's 69.18, so this is higher but not clearly separated. Against SiamDT, tested video by video,
+  the gap is +2.83 (1.51 to 4.21).
+- **Part of the score is for saying "absent".** The metric rewards drawing no box when the drone is gone; SiamDT
+  always draws one. Forced to draw a box on every frame, this tracker scores 70.17 on Anti-UAV410 and 33.41 on CST.
+  On CST that is above trackers trained on Anti-UAV410 only (about 31) but below those trained on CST (35.92 and
+  35.84), so the lead over them comes from knowing when the drone is gone, not from locating it better.
 - Both numbers come from the official toolkits' own scoring code; the test set was run once, with
   settings frozen on validation.
 - Ahead of SiamDT on all 10 Anti-UAV410 attributes (newer trackers don't publish per-attribute results), most on occlusion (+11.5) and background clutter (+7.2).

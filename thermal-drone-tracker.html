@@ -34,7 +34,7 @@
 <p><span class="chip ok">Held-out test</span></p>
 <p class="linkrow"><a href="https://github.com/ovbrav/thermal-drone-tracker">Code</a></p>
 <figure><video controls preload="none" playsinline poster="media/thermal-drone-tracker-still.webp" width="480" height="384"><source src="media/thermal-drone-tracker.mp4" type="video/mp4"></video><figcaption>Anti-UAV410 test video: the tracker reports ABSENT while the drone is hidden and re-acquires it when it reappears. 15 s, no sound.</figcaption></figure>
-<div class="stat"><b>71.02</b><span>mSA (mean state accuracy) on the Anti-UAV410 test set</span><p class="cond">Official split and toolkit, one test run, settings frozen on validation. Above every published result I found that uses the standard protocol.</p><p class="cond">43.07 mSA on CST Anti-UAV, trained only on Anti-UAV410 (comparable trackers: about 31)</p></div>
+<div class="stat"><b>71.02</b><span>mSA (mean state accuracy) on the Anti-UAV410 test set</span><p class="cond">Official split and toolkit, one test run, settings frozen on validation. Above every published result I found that uses the standard protocol, but from one training run: the 95% interval, 68.4 to 73.4, includes the next best (69.18).</p><p class="cond">43.07 mSA on CST Anti-UAV, trained only on Anti-UAV410 (comparable trackers: about 31)</p></div>
 <article class="prose"><h2>At a glance</h2>
 <table>
 
@@ -84,6 +84,13 @@
 </tbody>
 </table>
 <ul>
+<li><strong>Uncertainty.</strong> One training run. Resampling the test videos gives 71.02 a 95% interval of 68.4 to 73.4, which
+  includes MCATrack's 69.18, so this is higher but not clearly separated. Against SiamDT, tested video by video,
+  the gap is +2.83 (1.51 to 4.21).</li>
+<li><strong>Part of the score is for saying "absent".</strong> The metric rewards drawing no box when the drone is gone; SiamDT
+  always draws one. Forced to draw a box on every frame, this tracker scores 70.17 on Anti-UAV410 and 33.41 on CST.
+  On CST that is above trackers trained on Anti-UAV410 only (about 31) but below those trained on CST (35.92 and
+  35.84), so the lead over them comes from knowing when the drone is gone, not from locating it better.</li>
 <li>Both numbers come from the official toolkits' own scoring code; the test set was run once, with
   settings frozen on validation.</li>
 <li>Ahead of SiamDT on all 10 Anti-UAV410 attributes (newer trackers don't publish per-attribute results), most on occlusion (+11.5) and background clutter (+7.2).</li>
@@ -163,7 +170,7 @@ threshold for reporting a box.</p>
 <footer><div class="wrap">
 <p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
-<p class="small">Last updated December 20, 2026. No cookies or trackers.</p>
+<p class="small">Last updated December 21, 2026. No cookies or trackers.</p>
 </div></footer>
 </body>
 </html>

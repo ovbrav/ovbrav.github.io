@@ -50,6 +50,11 @@ Default confidence 0.25, on images never used for training or tuning.
 | mAP50 / mAP50-95 | 96.0% / 67.5% | 94.7% / 63.6% | **95.8% / 67.3%** |
 | False alarms on 1,050 drone-free photos | 68.7% | 18.8% | **4.5%** |
 
+**External test: it does not hold up on lookalikes from another source.** On outside video from another team
+([Svanström et al.](https://github.com/ovbrav/drone-detector/blob/main/data/EXTERNAL.md)), v3 finds 86% of the
+drones (loose box match, IoU 0.1; only 16% at the usual IoU 0.5), but raises a false alarm on **75% of 5,447
+frames of airplanes, birds and helicopters**. The 4.5% above holds only for photos like the ones it was trained on.
+
 **What changed between versions.** v1 had only ever seen images with drones in them and called 69%
 of bird, plane and kite photos a drone. Adding drone-free photos to training (v2) cut that to 19%.
 v3 is v2 trained 10 more epochs on the same data: early stopping had ended v2 too soon. I found this
@@ -75,8 +80,9 @@ skies; with those left out, v3's false-alarm rate is 4.0%.
 
 - **Ultralytics YOLO is AGPL-3.0**, so this repository and the model weights are AGPL-3.0 too. Anyone
   who serves a modified version over a network must share their source. That is fine for an open
-  demo but rules it out for most commercial or defense products. A license-clean retrain on an
-  Apache-2.0 detector (RF-DETR) is my next planned project.
+  demo but rules it out for most commercial or defense products. I also trained a license-clean
+  Apache-2.0 version (RF-DETR Small) on the same images: better on the main test (97.3% precision, 96.4% recall,
+  0.7% false alarms), no better on the external one (78% false alarms), and slower, so v3 stays in the demo.
 - Data credits: Seraphim dataset (CC BY 4.0); COCO photos under their Flickr licenses, with only
   CC BY and CC BY-SA photos shown in the repo.
 - Scope: detection only, on public data.

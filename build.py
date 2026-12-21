@@ -42,7 +42,7 @@ HOW_I_WORK = [
 ]
 
 PRINCIPLES = [
-    ("Held-out tests", "Every headline number is on data that was never used for training or for choosing settings. Where I broke that rule, the page says so."),
+    ("Held-out tests", "Every headline number is on data that was never used for training or for choosing settings. Where a test was less than blind, the page says so."),
     ("Adaptive attacks", "A defense is only tested once someone tries to beat it on purpose, so the injection guard is attacked with attacks written against it."),
     ("Failure analysis", "Each project page lists what the model gets wrong, with numbers, not only what it gets right."),
     ("License honesty", "Ultralytics YOLO is AGPL-3.0 and several datasets are research-only. The pages say what that means for reuse."),
@@ -161,7 +161,7 @@ def media_figure(meta):
 def guard_diagram():
     steps = [("Tool allowlist", "planned from each user request; other tools are blocked"),
              ("Output screener", "a local model cuts injected text from tool outputs"),
-             ("Provenance check", "risky actions need arguments that trace back to the user")]
+             ("Taint check", "blocks risky actions that use values from the cut text")]
     rows = "".join(f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in steps)
     return (f'<div class="diagram" role="img" aria-label="The guard\'s three layers between an AI agent and its tools">'
             f'<p class="diagram-ends">User request and agent</p><ol>{rows}</ol><p class="diagram-ends">Tools: email, files, web, payments</p></div>')

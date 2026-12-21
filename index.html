@@ -45,7 +45,7 @@
 <p class="parts">Includes: <a href="https://github.com/ovbrav/thermal-drone-tracker/tree/main/cpp">C++ edge build</a> · <a href="drone-detector.html">Camera detector + live demo</a> · <a href="drone-tracker.html">Tracking console</a></p>
 </div>
 </article><article class="project">
-<a class="thumb" href="agent-injection-guard.html" tabindex="-1" aria-hidden="true"><div class="diagram" role="img" aria-label="The guard's three layers between an AI agent and its tools"><p class="diagram-ends">User request and agent</p><ol><li><b>Tool allowlist</b><span>planned from each user request; other tools are blocked</span></li><li><b>Output screener</b><span>a local model cuts injected text from tool outputs</span></li><li><b>Provenance check</b><span>risky actions need arguments that trace back to the user</span></li></ol><p class="diagram-ends">Tools: email, files, web, payments</p></div></a>
+<a class="thumb" href="agent-injection-guard.html" tabindex="-1" aria-hidden="true"><div class="diagram" role="img" aria-label="The guard's three layers between an AI agent and its tools"><p class="diagram-ends">User request and agent</p><ol><li><b>Tool allowlist</b><span>planned from each user request; other tools are blocked</span></li><li><b>Output screener</b><span>a local model cuts injected text from tool outputs</span></li><li><b>Taint check</b><span>blocks risky actions that use values from the cut text</span></li></ol><p class="diagram-ends">Tools: email, files, web, payments</p></div></a>
 <div>
 <h3><a href="agent-injection-guard.html">Local prompt-injection guard for LLM agents</a></h3>
 <p class="summary">A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.</p>
@@ -66,7 +66,7 @@
 </div>
 </article></section>
 <section id="how"><h2>How I work</h2><ol class="how"><li>I design the experiment and the test protocol: data, splits, metrics and baselines.</li><li>AI coding agents write the code to that spec.</li><li>I check every result against held-out data and published baselines before it goes on this site.</li></ol></section>
-<section id="method"><h2>How I measure</h2><ul class="principles"><li><b>Held-out tests.</b> Every headline number is on data that was never used for training or for choosing settings. Where I broke that rule, the page says so.</li><li><b>Adaptive attacks.</b> A defense is only tested once someone tries to beat it on purpose, so the injection guard is attacked with attacks written against it.</li><li><b>Failure analysis.</b> Each project page lists what the model gets wrong, with numbers, not only what it gets right.</li><li><b>License honesty.</b> Ultralytics YOLO is AGPL-3.0 and several datasets are research-only. The pages say what that means for reuse.</li><li><b>Local first.</b> Training, benchmarks and the agents&#x27; language models run on my own Mac Studio, not paid cloud GPUs.</li></ul></section>
+<section id="method"><h2>How I measure</h2><ul class="principles"><li><b>Held-out tests.</b> Every headline number is on data that was never used for training or for choosing settings. Where a test was less than blind, the page says so.</li><li><b>Adaptive attacks.</b> A defense is only tested once someone tries to beat it on purpose, so the injection guard is attacked with attacks written against it.</li><li><b>Failure analysis.</b> Each project page lists what the model gets wrong, with numbers, not only what it gets right.</li><li><b>License honesty.</b> Ultralytics YOLO is AGPL-3.0 and several datasets are research-only. The pages say what that means for reuse.</li><li><b>Local first.</b> Training, benchmarks and the agents&#x27; language models run on my own Mac Studio, not paid cloud GPUs.</li></ul></section>
 <section id="writing"><h2>Writing</h2><article class="writing"><h3><a href="https://github.com/ovbrav/drone-surveillance-law-brief">Drone surveillance law in the US: a brief for builders of aerial AI</a></h3><p>Whether a police drone over your backyard is a search: the flyover cases, newer digital-privacy rulings, FAA rules and state laws, and what they mean for people building aerial AI.</p></article></section>
 <section id="about"><h2>About</h2>
 <p>I'm a community-college student in the US, building machine-learning projects on my own Mac Studio. I'm looking for internships in
@@ -76,7 +76,7 @@ machine learning, AI security, and defense or drone work.</p></section>
 <footer><div class="wrap">
 <p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
-<p class="small">Last updated December 20, 2026. No cookies or trackers.</p>
+<p class="small">Last updated December 21, 2026. No cookies or trackers.</p>
 </div></footer>
 </body>
 </html>
