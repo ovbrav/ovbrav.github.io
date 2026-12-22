@@ -34,14 +34,14 @@
 <p><span class="chip ok">Held-out test</span></p>
 <p class="linkrow"><a href="https://github.com/ovbrav/aerial-awareness">Code</a> · <a href="https://huggingface.co/ovbrav/aerial-awareness">Model download</a></p>
 <figure><img src="media/aerial-awareness-still.webp" width="960" height="768" alt="Thermal drone image with green boxes and confidence scores on detected people."><figcaption>Detections on a HIT-UAV thermal frame.</figcaption></figure>
-<div class="stat"><b>0.842</b><span>person AP50 with whole capture days held out (3 folds pooled)</span><p class="cond">95% interval 0.785 to 0.880, whole flights resampled. Alarms are tied to places on the ground, never to people.</p></div>
+<div class="stat"><b>0.842</b><span>person AP50 with whole capture days held out (3 folds pooled)</span><p class="cond">95% interval 0.785 to 0.880, whole flights resampled. Scored with three sister models trained the same way, each tested on days it never saw. It is not a score of the released model, which trained on images from every day. Alarms are tied to places on the ground, never to people.</p></div>
 <article class="prose"><h2>At a glance</h2>
 <table>
 
 <tbody>
 <tr>
 <td><strong>Task</strong></td>
-<td>Detect people (plus animals and vehicles) in thermal drone imagery for wilderness search and rescue</td>
+<td>Detect people (plus cars and bicycles) in thermal drone imagery for wilderness search and rescue</td>
 </tr>
 <tr>
 <td><strong>Model</strong></td>
@@ -77,14 +77,14 @@ are keyed to map positions rather than track ids, and no drone is ever given a m
 <tbody>
 <tr>
 <td><strong>HIT-UAV, whole capture days held out</strong> (3 folds pooled, the honest headline)</td>
-<td><strong>0.842 [0.785, 0.880]</strong>; per fold 0.937 / 0.769 / 0.575</td>
+<td><strong>0.842 [0.785, 0.880]</strong>; per fold 0.937 / 0.769 / 0.575. The spread between folds is wider than the pooled interval shows</td>
 </tr>
 <tr>
 <td>HIT-UAV official split (<em>optimistic</em>: test shares flights with training)</td>
 <td>0.951 [0.920, 0.965]; published YOLOv8-s 0.937 (both trained on HIT-UAV only)</td>
 </tr>
 <tr>
-<td><strong>Real SAR missions, never trained on</strong> (AIResQ, 1,988 frames)</td>
+<td><strong>Footage from rescue organizations' missions and exercises, never trained on</strong> (AIResQ, 1,988 frames)</td>
 <td><strong>0.449 [0.350, 0.633]</strong> with 320 px tiles; 0.310 on whole frames</td>
 </tr>
 <tr>
@@ -97,21 +97,22 @@ are keyed to map positions rather than track ids, and no drone is ever given a m
 separate set and written down in the repo before it ran. It was not a blind test: earlier scores of the same
 model on both rescue sets (0.310 on whole frames, 0.447 with slightly larger tiles) had been seen a day before
 that choice. The AIResQ paper scores whole frames resized to 640x512, so the
-whole-frame 0.310 is the comparable number: detectors trained on HIT-UAV scored 0.12 to 0.22 there,
-and detectors trained on AIResQ itself 0.55.</p>
+whole-frame 0.310 is the comparable number: there, the best detector not trained on
+AIResQ scored 0.31, detectors trained on HIT-UAV about 0.12 to 0.22 (read by eye from a chart), and detectors
+trained on AIResQ itself 0.55.</p>
 <h2>Who did what</h2>
-<p>I chose the datasets, splits, metrics and baselines, and directed and checked every evaluation. The code was written by AI coding agents under my direction and checked by running it against held-out data and the official scoring code.</p>
-<h2>A negative result, reported</h2>
+<p>I set the goals and direct the work. AI coding agents write most of the code. The scores come from running the models on held-out data, and the commands to repeat them are in the repo.</p>
+<h2>A mixed result, reported</h2>
 <p>A frozen "fix list" (more thermal datasets, tiled training, photometric augmentation) was meant to close
-the gap on real rescue footage. On the stand-in set used to choose, it barely beat the first model and
-stayed well below the simpler HIT-UAV-only model, so the simpler model shipped. On the real footage the
+the gap on outside footage. On the stand-in set used to choose, it barely beat the first model and
+stayed well below the simpler HIT-UAV-only model, so the simpler model shipped. On the two outside sets the
 picture was mixed (the fix-list model did best on WiSARD, 0.454) with heavily overlapping intervals,
 and the choice was not changed after looking.</p>
 <h2>Honest limits</h2>
 <ul>
 <li>Trained on footage of one campus. Two thirds of AIResQ's people are under 16 px, and WiSARD's
   misses are oblique, close-range views.</li>
-<li>At 1 false box per 10 frames, only about 1 person in 4 is found on real rescue footage.</li>
+<li>At 1 false box per 10 frames, only about 1 person in 4 is found on AIResQ.</li>
 <li>The multi-drone search planner is tested in simulation only, and its results are marked as such.</li>
 </ul>
 <h2>Reproduce</h2>
@@ -120,7 +121,7 @@ and the choice was not changed after looking.</p>
 </div>
 </main>
 <footer><div class="wrap">
-<p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
+<p>Directed by Oliver; built with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
 <p class="small">Last updated December 22, 2026. No cookies or trackers.</p>
 </div></footer>

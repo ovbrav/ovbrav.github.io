@@ -13,7 +13,7 @@ alt: Tracking console with drones, their IDs and flight paths.
 | | |
 |---|---|
 | **Task** | Multi-object tracking of drones in video, with speed, heading and zone alerts |
-| **Pipeline** | [Drone Detector](drone-detector.html) v2 → ByteTrack (Kalman filter + two-stage matching), tuned for small drones → analytics → console renderer |
+| **Pipeline** | [Drone Detector](drone-detector.html) v2 (the detector's shipped version is now v3) → ByteTrack (Kalman filter + two-stage matching), tuned for small drones → analytics → console renderer |
 | **Output** | Annotated video plus `events.jsonl` (alerts), `tracks.csv` (every box per frame), `summary.json` |
 | **Speed** | 33-44 FPS at 640 px, 13 FPS at 1280 px on a 4-core cloud CPU. The tracker itself costs under 1.5 ms per frame |
 | **License** | AGPL-3.0 (Ultralytics) |
@@ -29,7 +29,7 @@ tested on a handful of public clips plus synthetic video.
 ## Evaluation
 
 **ID stability on synthetic ground truth.** Real drone videos with a true ID on every drone in every
-frame are rare, so I built a generator: real drone cut-outs flown over real sky plates, with crossing
+frame are rare, so the project includes a generator: real drone cut-outs flown over real sky plates, with crossing
 paths, camera pan, noise and JPEG artifacts. 12 test videos, 3,600 frames, 42 drones. Settings were
 tuned on 12 *different* videos.
 

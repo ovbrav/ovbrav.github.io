@@ -13,7 +13,7 @@ alt: Terminal output of the local model benchmark.
 | | |
 |---|---|
 | **Task** | Score local LLMs on the three jobs I use them for, plus speed |
-| **Suites** | 30 hand-written Python tasks with hidden unit tests, 40 seeded logic and math puzzles, 30 prompt-writing ideas scored by [PromptTinker](https://github.com/ovbrav/prompttinker)'s checker |
+| **Suites** | 30 Python tasks written for this benchmark, with hidden unit tests, 40 seeded logic and math puzzles, 30 prompt-writing ideas scored by [PromptTinker](https://github.com/ovbrav/prompttinker)'s checker |
 | **Works with** | Any OpenAI-compatible server: LM Studio, Ollama, llama.cpp |
 | **Run on** | Mac Studio (M5 Max, 64 GB), LM Studio, MLX models, 11 December 2026 |
 | **License** | MIT |
@@ -35,6 +35,7 @@ with small samples.
 | PromptTinker, no model | | | **8.0** | | |
 
 **Takeaways.**
+
 - The small Gemma 4 E4B **matched** the 27B Qwen at about **3x the speed**. Their coding (95% CI 66-93%
   vs 56-86%) and reasoning intervals overlap, so neither is clearly better at this sample size.
 - All 7 of Qwen 27B's cut-off replies were coding tasks where it was still thinking at 8,192 tokens.
@@ -43,7 +44,7 @@ with small samples.
 
 ## Why the numbers are fair
 
-- The coding tasks are mine, not copied from HumanEval or MBPP, so they can't have been memorized. Every
+- The coding tasks were written for this benchmark, not copied from HumanEval or MBPP, so they can't have been memorized. Every
   task has a reference solution, and the test suite checks that each reference passes and a stub fails.
 - Puzzles are generated from a fixed seed with answer keys computed by code; logic puzzles are checked
   to have exactly one solution.

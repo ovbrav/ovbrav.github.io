@@ -2,6 +2,7 @@
 title: Thermal counter-drone tracker
 tagline: Tracks a drone a few pixels wide in thermal video, says "absent" when it leaves view, and re-acquires it.
 repo: https://github.com/ovbrav/thermal-drone-tracker
+model: https://huggingface.co/ovbrav/thermal-drone-tracker
 media: thermal-drone-tracker
 shelf: Flagship 1 · Counter-drone tracking
 order: 1
@@ -24,7 +25,7 @@ parts: C++ edge build|https://github.com/ovbrav/thermal-drone-tracker/tree/main/
 | **Pipeline** | RF-DETR Large detector fine-tuned on Anti-UAV410 → tracker with a presence score and camera-motion compensation, tuned on the validation set only |
 | **Metric** | Mean state accuracy (mSA): box overlap when the drone is visible, credit for saying "absent" when it isn't |
 | **Trained on** | One Mac Studio (Apple GPU) |
-| **License** | Code MIT. Datasets are for academic research only |
+| **License** | Code MIT. [Trained model](https://huggingface.co/ovbrav/thermal-drone-tracker) for non-commercial research only, because the datasets are for academic research only |
 
 ## Evaluation
 
@@ -62,12 +63,12 @@ parts: C++ edge build|https://github.com/ovbrav/thermal-drone-tracker/tree/main/
 | SiamDT | 68.19 | Re-scored from its released results with the official code (67.69 as retrained by the CST Anti-UAV authors) |
 | Not compared: SiamDFF | 72.1 | Split and protocol not stated; its baselines score far below their standard numbers |
 
-Literature searched through December 2026; not exhaustive. If I missed a result, please
+Literature searched through December 2026; not exhaustive. One paper, MTV (IEEE TCSVT 2026), could not be read. If I missed a result, please
 [open an issue](https://github.com/ovbrav/thermal-drone-tracker/issues).
 
 ## Who did what
 
-I chose the datasets, splits, metrics and baselines, and directed and checked every evaluation. The code was written by AI coding agents under my direction and checked by running it against held-out data and the official scoring code.
+I set the goals and direct the work. AI coding agents write most of the code. Both headline numbers come from the official toolkits' scoring code, run on held-out test videos.
 
 ## Parts of this project
 

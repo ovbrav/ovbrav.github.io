@@ -24,21 +24,21 @@ RESUME = ""             # e.g. "resume.pdf" once the file is in the repo
 GITHUB = "https://github.com/ovbrav"
 HUGGINGFACE = "https://huggingface.co/ovbrav"
 ROLE = "Thermal counter-drone tracking, search-and-rescue detection, and prompt-injection defense."
-INTRO = ("I'm a community-college student. I design the experiments and the evaluation; AI coding agents "
-         "write the code. Every number here links to how it was tested.")
+INTRO = ("I'm a community-college student. I set the goals and direct the work; AI coding agents write "
+         "most of the code. Every number here links to how it was tested.")
 CSS_VERSION = "5"
 
 # Three numbers for the first screen: (value, label, card slug). Same wording as the cards.
 RESULTS = [
     ("71.02", "mSA (mean state accuracy) on the Anti-UAV410 test set", "thermal-drone-tracker"),
     ("43.07", "mSA on CST Anti-UAV, trained only on Anti-UAV410", "thermal-drone-tracker"),
-    ("0.842", "person AP50 with whole capture days held out", "aerial-awareness"),
+    ("0.842", "person AP50 on capture days never trained on, from sister models of the released one", "aerial-awareness"),
 ]
 
 HOW_I_WORK = [
-    "I design the experiment and the test protocol: data, splits, metrics and baselines.",
-    "AI coding agents write the code to that spec.",
-    "I check every result against held-out data and published baselines before it goes on this site.",
+    "I set the goals and direct the work.",
+    "AI coding agents write most of the code.",
+    "Each headline number comes from data held out of training, and its page says how it was tested, how to reproduce it and where it fails.",
 ]
 
 PRINCIPLES = [
@@ -131,7 +131,7 @@ def page(title, description, body, path, og_image, og_type="website"):
 {body}
 </main>
 <footer><div class="wrap">
-<p>Designed and evaluated by {esc(NAME)}; code written with AI coding agents. Each number links to the test behind it.</p>
+<p>Directed by {esc(NAME)}; built with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links">{" · ".join(foot_links)}</p>
 <p class="small">Last updated {UPDATED}. No cookies or trackers.</p>
 </div></footer>
@@ -213,13 +213,14 @@ def build_card(meta):
     elif meta.get("condition"):
         stat = f'<p class="cond">{esc(meta["condition"])}</p>'
     links = text_links(meta, page_link=False)
+    status_html = f'<p>{chip(meta["status"])}</p>' if meta.get("status") else ""
     links_html = f'<p class="linkrow">{links}</p>' if links else ""
     body = f"""<div class="wrap">
 <p class="back"><a href="./">← All projects</a></p>
 <p class="eyebrow">{esc(meta["shelf"])}</p>
 <h1>{esc(meta["title"])}</h1>
 <p class="lede">{esc(meta["tagline"])}</p>
-<p>{chip(meta.get("status", ""))}</p>
+{status_html}
 {links_html}
 {media_figure(meta)}
 {stat}

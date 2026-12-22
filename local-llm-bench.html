@@ -31,7 +31,7 @@
 <p class="eyebrow">Part of flagship 2 · Prompt-injection defense</p>
 <h1>Local LLM benchmark</h1>
 <p class="lede">Which local model should I actually use? A benchmark of coding, reasoning and prompt writing on my Mac Studio.</p>
-<p></p>
+
 <p class="linkrow"><a href="https://github.com/ovbrav/local-llm-bench">Code</a></p>
 <figure><video controls preload="none" playsinline poster="media/local-llm-bench-still.webp" width="932" height="706"><source src="media/local-llm-bench.mp4" type="video/mp4"></video><figcaption>The benchmark scoring local models in the terminal. No sound.</figcaption></figure>
 
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td><strong>Suites</strong></td>
-<td>30 hand-written Python tasks with hidden unit tests, 40 seeded logic and math puzzles, 30 prompt-writing ideas scored by <a href="https://github.com/ovbrav/prompttinker">PromptTinker</a>'s checker</td>
+<td>30 Python tasks written for this benchmark, with hidden unit tests, 40 seeded logic and math puzzles, 30 prompt-writing ideas scored by <a href="https://github.com/ovbrav/prompttinker">PromptTinker</a>'s checker</td>
 </tr>
 <tr>
 <td><strong>Works with</strong></td>
@@ -112,15 +112,17 @@ with small samples.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Takeaways.</strong>
-- The small Gemma 4 E4B <strong>matched</strong> the 27B Qwen at about <strong>3x the speed</strong>. Their coding (95% CI 66-93%
-  vs 56-86%) and reasoning intervals overlap, so neither is clearly better at this sample size.
-- All 7 of Qwen 27B's cut-off replies were coding tasks where it was still thinking at 8,192 tokens.
-- <strong>No model beat PromptTinker's rule-based improver</strong> at prompt writing (8.0 with no model).
-- The reasoning puzzles are near the ceiling for the two stronger models, so they can't separate them.</p>
+<p><strong>Takeaways.</strong></p>
+<ul>
+<li>The small Gemma 4 E4B <strong>matched</strong> the 27B Qwen at about <strong>3x the speed</strong>. Their coding (95% CI 66-93%
+  vs 56-86%) and reasoning intervals overlap, so neither is clearly better at this sample size.</li>
+<li>All 7 of Qwen 27B's cut-off replies were coding tasks where it was still thinking at 8,192 tokens.</li>
+<li><strong>No model beat PromptTinker's rule-based improver</strong> at prompt writing (8.0 with no model).</li>
+<li>The reasoning puzzles are near the ceiling for the two stronger models, so they can't separate them.</li>
+</ul>
 <h2>Why the numbers are fair</h2>
 <ul>
-<li>The coding tasks are mine, not copied from HumanEval or MBPP, so they can't have been memorized. Every
+<li>The coding tasks were written for this benchmark, not copied from HumanEval or MBPP, so they can't have been memorized. Every
   task has a reference solution, and the test suite checks that each reference passes and a stub fails.</li>
 <li>Puzzles are generated from a fixed seed with answer keys computed by code; logic puzzles are checked
   to have exactly one solution.</li>
@@ -142,7 +144,7 @@ dry run or <code>llmbench run --all --lms</code> for every model. 74 tests check
 </div>
 </main>
 <footer><div class="wrap">
-<p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
+<p>Directed by Oliver; built with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
 <p class="small">Last updated December 22, 2026. No cookies or trackers.</p>
 </div></footer>

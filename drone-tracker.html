@@ -31,7 +31,7 @@
 <p class="eyebrow">Part of flagship 1 · Counter-drone tracking</p>
 <h1>Drone tracking console</h1>
 <p class="lede">A mini counter-drone console that tracks every drone with its own ID and raises zone alerts.</p>
-<p></p>
+
 <p class="linkrow"><a href="https://github.com/ovbrav/drone-tracker">Code</a></p>
 <figure><video controls preload="none" playsinline poster="media/drone-tracker-still.webp" width="960" height="412"><source src="media/drone-tracker.mp4" type="video/mp4"></video><figcaption>Each drone keeps its own ID, with flight paths and zone alerts. No sound.</figcaption></figure>
 
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td><strong>Pipeline</strong></td>
-<td><a href="drone-detector.html">Drone Detector</a> v2 → ByteTrack (Kalman filter + two-stage matching), tuned for small drones → analytics → console renderer</td>
+<td><a href="drone-detector.html">Drone Detector</a> v2 (the detector's shipped version is now v3) → ByteTrack (Kalman filter + two-stage matching), tuned for small drones → analytics → console renderer</td>
 </tr>
 <tr>
 <td><strong>Output</strong></td>
@@ -68,7 +68,7 @@ LOITER and APPROACH for restricted and warning zones.</p>
 tested on a handful of public clips plus synthetic video.</p>
 <h2>Evaluation</h2>
 <p><strong>ID stability on synthetic ground truth.</strong> Real drone videos with a true ID on every drone in every
-frame are rare, so I built a generator: real drone cut-outs flown over real sky plates, with crossing
+frame are rare, so the project includes a generator: real drone cut-outs flown over real sky plates, with crossing
 paths, camera pan, noise and JPEG artifacts. 12 test videos, 3,600 frames, 42 drones. Settings were
 tuned on 12 <em>different</em> videos.</p>
 <table>
@@ -158,7 +158,7 @@ Clips are downloaded by a script, not stored in the repo.</p>
 </div>
 </main>
 <footer><div class="wrap">
-<p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
+<p>Directed by Oliver; built with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
 <p class="small">Last updated December 22, 2026. No cookies or trackers.</p>
 </div></footer>

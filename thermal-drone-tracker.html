@@ -32,7 +32,7 @@
 <h1>Thermal counter-drone tracker</h1>
 <p class="lede">Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-acquires it.</p>
 <p><span class="chip ok">Held-out test</span></p>
-<p class="linkrow"><a href="https://github.com/ovbrav/thermal-drone-tracker">Code</a></p>
+<p class="linkrow"><a href="https://github.com/ovbrav/thermal-drone-tracker">Code</a> · <a href="https://huggingface.co/ovbrav/thermal-drone-tracker">Model download</a></p>
 <figure><video controls preload="none" playsinline poster="media/thermal-drone-tracker-still.webp" width="480" height="384"><source src="media/thermal-drone-tracker.mp4" type="video/mp4"></video><figcaption>Anti-UAV410 test video: the tracker reports ABSENT while the drone is hidden and re-acquires it when it reappears. 15 s, no sound.</figcaption></figure>
 <div class="stat"><b>71.02</b><span>mSA (mean state accuracy) on the Anti-UAV410 test set</span><p class="cond">Official split and toolkit, one test run, settings frozen on validation. Above every published result I found that uses the standard protocol, but from one training run: the 95% interval, 68.4 to 73.4, includes the next best (69.18).</p><p class="cond">43.07 mSA on CST Anti-UAV, trained only on Anti-UAV410 (comparable trackers: about 31)</p></div>
 <article class="prose"><h2>At a glance</h2>
@@ -57,7 +57,7 @@
 </tr>
 <tr>
 <td><strong>License</strong></td>
-<td>Code MIT. Datasets are for academic research only</td>
+<td>Code MIT. <a href="https://huggingface.co/ovbrav/thermal-drone-tracker">Trained model</a> for non-commercial research only, because the datasets are for academic research only</td>
 </tr>
 </tbody>
 </table>
@@ -136,10 +136,10 @@
 </tr>
 </tbody>
 </table>
-<p>Literature searched through December 2026; not exhaustive. If I missed a result, please
+<p>Literature searched through December 2026; not exhaustive. One paper, MTV (IEEE TCSVT 2026), could not be read. If I missed a result, please
 <a href="https://github.com/ovbrav/thermal-drone-tracker/issues">open an issue</a>.</p>
 <h2>Who did what</h2>
-<p>I chose the datasets, splits, metrics and baselines, and directed and checked every evaluation. The code was written by AI coding agents under my direction and checked by running it against held-out data and the official scoring code.</p>
+<p>I set the goals and direct the work. AI coding agents write most of the code. Both headline numbers come from the official toolkits' scoring code, run on held-out test videos.</p>
 <h2>Parts of this project</h2>
 <ul>
 <li><strong>C++ edge build.</strong> The whole tracker in C++17 with the detector in ONNX Runtime on the CPU, no Python at run time.
@@ -168,7 +168,7 @@ threshold for reporting a box.</p>
 </div>
 </main>
 <footer><div class="wrap">
-<p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
+<p>Directed by Oliver; built with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
 <p class="small">Last updated December 22, 2026. No cookies or trackers.</p>
 </div></footer>

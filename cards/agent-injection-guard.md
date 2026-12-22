@@ -1,6 +1,6 @@
 ---
 title: Local prompt-injection guard for LLM agents
-tagline: A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.
+tagline: A layered defense designed to stop web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.
 status: Paper in preparation
 shelf: Flagship 2 · Prompt-injection defense
 order: 2
@@ -41,8 +41,7 @@ alt: Diagram of the guard's three layers between an AI agent and its tools.
 
 ## Who did what
 
-I chose the threat model, benchmark, models and baselines, and directed and checked every evaluation.
-The code was written by AI coding agents under my direction and checked by running it.
+I set the goals and direct the work. AI coding agents write most of the code and run the evaluations.
 
 ## Status
 

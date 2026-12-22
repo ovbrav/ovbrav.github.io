@@ -31,7 +31,7 @@ thermal cameras, or against every kind of lookalike, and it still raises false a
 ## Data
 
 - **Training and test images:** [Seraphim Drone Detection Dataset](https://huggingface.co/datasets/lgrzybowski/seraphim-drone-detection-dataset)
-  (CC BY 4.0), 83,000 images pooled from 23 public datasets. I sampled 20,000 for training and 2,000
+  (CC BY 4.0), 83,000 images pooled from 23 public datasets. 20,000 were sampled for training and 2,000
   for validation with a fixed seed. The official 8,349-image test split was never used for training
   or choosing settings.
 - **Drone-free photos:** birds, airplanes and kites from COCO 2017. 2,100 were mixed into training
@@ -57,8 +57,8 @@ frames of airplanes, birds and helicopters**. The 4.5% above holds only for phot
 
 **What changed between versions.** v1 had only ever seen images with drones in them and called 69%
 of bird, plane and kite photos a drone. Adding drone-free photos to training (v2) cut that to 19%.
-v3 is v2 trained 10 more epochs on the same data: early stopping had ended v2 too soon. I found this
-by running a proper control for my [synthetic data experiment](https://github.com/ovbrav/drone-synth).
+v3 is v2 trained 10 more epochs on the same data: early stopping had ended v2 too soon. A
+control run in the [synthetic data experiment](https://github.com/ovbrav/drone-synth) showed this.
 
 **Leakage check.** Many dataset images are neighbouring frames of the same video. 9% of test images
 have a near-copy in training (perceptual hash). Without them, v3 scores 95.4% precision and 92.7%

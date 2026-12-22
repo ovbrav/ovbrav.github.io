@@ -31,7 +31,7 @@
 <p class="eyebrow">Part of flagship 1 · Counter-drone tracking</p>
 <h1>Drone detector</h1>
 <p class="lede">A small YOLO model that finds drones in photos and video, running in the browser.</p>
-<p></p>
+
 <p class="linkrow"><a href="https://github.com/ovbrav/drone-detector">Code</a> · <a href="https://huggingface.co/spaces/ovbrav/drone-detector">Live demo</a></p>
 <figure><video controls preload="none" playsinline poster="media/drone-detector-still.webp" width="900" height="570"><source src="media/drone-detector.mp4" type="video/mp4"></video><figcaption>The detector on drone photos and video in the browser. No sound.</figcaption></figure>
 
@@ -73,7 +73,7 @@ thermal cameras, or against every kind of lookalike, and it still raises false a
 <h2>Data</h2>
 <ul>
 <li><strong>Training and test images:</strong> <a href="https://huggingface.co/datasets/lgrzybowski/seraphim-drone-detection-dataset">Seraphim Drone Detection Dataset</a>
-  (CC BY 4.0), 83,000 images pooled from 23 public datasets. I sampled 20,000 for training and 2,000
+  (CC BY 4.0), 83,000 images pooled from 23 public datasets. 20,000 were sampled for training and 2,000
   for validation with a fixed seed. The official 8,349-image test split was never used for training
   or choosing settings.</li>
 <li><strong>Drone-free photos:</strong> birds, airplanes and kites from COCO 2017. 2,100 were mixed into training
@@ -130,8 +130,8 @@ drones (loose box match, IoU 0.1; only 16% at the usual IoU 0.5), but raises a f
 frames of airplanes, birds and helicopters</strong>. The 4.5% above holds only for photos like the ones it was trained on.</p>
 <p><strong>What changed between versions.</strong> v1 had only ever seen images with drones in them and called 69%
 of bird, plane and kite photos a drone. Adding drone-free photos to training (v2) cut that to 19%.
-v3 is v2 trained 10 more epochs on the same data: early stopping had ended v2 too soon. I found this
-by running a proper control for my <a href="https://github.com/ovbrav/drone-synth">synthetic data experiment</a>.</p>
+v3 is v2 trained 10 more epochs on the same data: early stopping had ended v2 too soon. A
+control run in the <a href="https://github.com/ovbrav/drone-synth">synthetic data experiment</a> showed this.</p>
 <p><strong>Leakage check.</strong> Many dataset images are neighbouring frames of the same video. 9% of test images
 have a near-copy in training (perceptual hash). Without them, v3 scores 95.4% precision and 92.7%
 recall, so leakage is not inflating the numbers. 40 drone-free test photos hash-matched training
@@ -165,7 +165,7 @@ About 9 GB of data and roughly 3 hours on an M5 Max for v1. 39 tests run in CI, 
 </div>
 </main>
 <footer><div class="wrap">
-<p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
+<p>Directed by Oliver; built with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
 <p class="small">Last updated December 22, 2026. No cookies or trackers.</p>
 </div></footer>

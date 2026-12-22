@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Local prompt-injection guard for LLM agents · Oliver</title>
-<meta name="description" content="A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.">
+<meta name="description" content="A layered defense designed to stop web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.">
 <link rel="canonical" href="https://ovbrav.github.io/agent-injection-guard.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Local prompt-injection guard for LLM agents · Oliver">
-<meta property="og:description" content="A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.">
+<meta property="og:description" content="A layered defense designed to stop web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.">
 <meta property="og:url" content="https://ovbrav.github.io/agent-injection-guard.html">
 <meta property="og:image" content="https://ovbrav.github.io/og/agent-injection-guard.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <p class="back"><a href="./">← All projects</a></p>
 <p class="eyebrow">Flagship 2 · Prompt-injection defense</p>
 <h1>Local prompt-injection guard for LLM agents</h1>
-<p class="lede">A layered defense that stops web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.</p>
+<p class="lede">A layered defense designed to stop web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.</p>
 <p><span class="chip caveat">Paper in preparation</span></p>
 
 <figure><div class="diagram" role="img" aria-label="The guard's three layers between an AI agent and its tools"><p class="diagram-ends">User request and agent</p><ol><li><b>Tool allowlist</b><span>planned from each user request; other tools are blocked</span></li><li><b>Output screener</b><span>a local model cuts injected text from tool outputs</span></li><li><b>Taint check</b><span>blocks risky actions that use values from the cut text</span></li></ol><p class="diagram-ends">Tools: email, files, web, payments</p></div></figure>
@@ -79,8 +79,7 @@
 <li>Ablations remove one layer at a time to show what each one does, including where a layer adds little.</li>
 </ul>
 <h2>Who did what</h2>
-<p>I chose the threat model, benchmark, models and baselines, and directed and checked every evaluation.
-The code was written by AI coding agents under my direction and checked by running it.</p>
+<p>I set the goals and direct the work. AI coding agents write most of the code and run the evaluations.</p>
 <h2>Status</h2>
 <p>A paper on this work is in preparation. Until it has been reviewed, this page describes the method
 only: no results, code or paper title.</p>
@@ -90,7 +89,7 @@ is being extended into the paper's cost and latency table.</p></article>
 </div>
 </main>
 <footer><div class="wrap">
-<p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
+<p>Directed by Oliver; built with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
 <p class="small">Last updated December 22, 2026. No cookies or trackers.</p>
 </div></footer>
