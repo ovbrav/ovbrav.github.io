@@ -187,6 +187,8 @@ def text_links(meta, page_link=True):
         out.append(f'<a href="{meta["repo"]}">Code</a>')
     if meta.get("demo"):
         out.append(f'<a href="{meta["demo"]}">Live demo</a>')
+    if meta.get("model"):
+        out.append(f'<a href="{meta["model"]}">Model download</a>')
     return " · ".join(out)
 
 

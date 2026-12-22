@@ -2,6 +2,7 @@
 title: Thermal search-and-rescue person detection
 tagline: Finds people in thermal drone video, turns detections into alarms tied to places on the ground, and plans where three drones look next.
 repo: https://github.com/ovbrav/aerial-awareness
+model: https://huggingface.co/ovbrav/aerial-awareness
 media: aerial-awareness
 shelf: Flagship 3 · Thermal search and rescue
 order: 3
@@ -21,7 +22,7 @@ caption: Detections on a HIT-UAV thermal frame.
 | **Model** | RF-DETR Large (Apache-2.0), fine-tuned at 896 px. Deployed: `hituav_only`, picked on a separate stand-in set before the final rescue-footage run |
 | **Pipeline** | Detector with 320 px zoomed tiles for 5-10 px people → BoT-SORT (ReID off) → place-keyed alarm layer (8 hits in 12 frames) → shared search map for three drones → human review queue |
 | **Trained on** | One Mac Studio (Apple GPU), no cloud GPUs |
-| **License** | Code MIT. Weights trained on HIT-UAV only: any use, with dataset credit |
+| **License** | Code MIT. [Trained model](https://huggingface.co/ovbrav/aerial-awareness) Apache-2.0: any use, keeping the credits |
 
 ## What it's for
 
