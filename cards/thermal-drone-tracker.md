@@ -30,7 +30,7 @@ parts: C++ edge build|https://github.com/ovbrav/thermal-drone-tracker/tree/main/
 
 | Test set | This project | Published baseline, re-scored with the official code |
 |---|---|---|
-| **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 in its paper) |
+| **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 as retrained by the CST Anti-UAV authors) |
 | **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only |
 
 - **Uncertainty.** One training run. Resampling the test videos gives 71.02 a 95% interval of 68.4 to 73.4, which
@@ -44,7 +44,7 @@ parts: C++ edge build|https://github.com/ovbrav/thermal-drone-tracker/tree/main/
   settings frozen on validation.
 - Ahead of SiamDT on all 10 Anti-UAV410 attributes (newer trackers don't publish per-attribute results), most on occlusion (+11.5) and background clutter (+7.2).
 - A literature search (not exhaustive) found published Anti-UAV410 state accuracy up to 69.18
-  (MCATrack, ICCV 2025; also DAFTrack 69.1, DLST 68.81). One paper, SiamDFF (IEEE TMM), prints 72.1
+  (MCATrack, ICCV 2025; also DAFTrack 69.06, DLST 68.81). One paper, SiamDFF (IEEE TMM), prints 72.1
   on "UAV410" without stating the split or protocol, and its baselines score far below their standard
   numbers (GlobalTrack 60.1 vs 66.4), so it isn't comparable. Claim: above every published result found
   that uses the standard protocol (official split and toolkit), 1.84 above MCATrack's 69.18, not "state
@@ -59,7 +59,7 @@ parts: C++ edge build|https://github.com/ovbrav/thermal-drone-tracker/tree/main/
 |---|---|---|
 | **This project** | **71.02** | Official toolkit, test split, one run |
 | MCATrack (ICCV 2025) | 69.18 | [Zhang et al., ICCV 2025, Table 4](https://openaccess.thecvf.com/content/ICCV2025/papers/Zhang_Tracking_Tiny_Drones_against_Clutter_Large-Scale_Infrared_Benchmark_with_Motion-Centric_ICCV_2025_paper.pdf) |
-| SiamDT | 68.19 | Re-scored from its released results with the official code (67.69 in its paper) |
+| SiamDT | 68.19 | Re-scored from its released results with the official code (67.69 as retrained by the CST Anti-UAV authors) |
 | Not compared: SiamDFF | 72.1 | Split and protocol not stated; its baselines score far below their standard numbers |
 
 Literature searched through December 2026; not exhaustive. If I missed a result, please

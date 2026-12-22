@@ -74,7 +74,7 @@
 <tr>
 <td><strong>Anti-UAV410 test</strong> (120 videos)</td>
 <td><strong>71.02 mSA</strong></td>
-<td>SiamDT 68.19 (67.69 in its paper)</td>
+<td>SiamDT 68.19 (67.69 as retrained by the CST Anti-UAV authors)</td>
 </tr>
 <tr>
 <td><strong>CST Anti-UAV test</strong> (60 videos), trained only on Anti-UAV410</td>
@@ -95,7 +95,7 @@
   settings frozen on validation.</li>
 <li>Ahead of SiamDT on all 10 Anti-UAV410 attributes (newer trackers don't publish per-attribute results), most on occlusion (+11.5) and background clutter (+7.2).</li>
 <li>A literature search (not exhaustive) found published Anti-UAV410 state accuracy up to 69.18
-  (MCATrack, ICCV 2025; also DAFTrack 69.1, DLST 68.81). One paper, SiamDFF (IEEE TMM), prints 72.1
+  (MCATrack, ICCV 2025; also DAFTrack 69.06, DLST 68.81). One paper, SiamDFF (IEEE TMM), prints 72.1
   on "UAV410" without stating the split or protocol, and its baselines score far below their standard
   numbers (GlobalTrack 60.1 vs 66.4), so it isn't comparable. Claim: above every published result found
   that uses the standard protocol (official split and toolkit), 1.84 above MCATrack's 69.18, not "state
@@ -127,7 +127,7 @@
 <tr>
 <td>SiamDT</td>
 <td>68.19</td>
-<td>Re-scored from its released results with the official code (67.69 in its paper)</td>
+<td>Re-scored from its released results with the official code (67.69 as retrained by the CST Anti-UAV authors)</td>
 </tr>
 <tr>
 <td>Not compared: SiamDFF</td>
@@ -170,7 +170,7 @@ threshold for reporting a box.</p>
 <footer><div class="wrap">
 <p>Designed and evaluated by Oliver; code written with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
-<p class="small">Last updated December 21, 2026. No cookies or trackers.</p>
+<p class="small">Last updated December 22, 2026. No cookies or trackers.</p>
 </div></footer>
 </body>
 </html>
