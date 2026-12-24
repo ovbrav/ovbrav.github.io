@@ -65,7 +65,7 @@ parts: C++ edge build|https://github.com/ovbrav/thermal-drone-tracker/tree/main/
 | SiamDT | 68.19 | Re-scored from its released results with the official code (67.69 as retrained by the CST Anti-UAV authors) |
 | Not compared: SiamDFF | 72.1 | Split and protocol not stated; its baselines score far below their standard numbers |
 
-Literature searched through December 2026; not exhaustive. One paper, MTV (IEEE TCSVT 2026), could not be read. If I missed a result, please
+Literature searched through December 2026; not exhaustive. The table shows the closest results; the README lists more. If I missed a result, please
 [open an issue](https://github.com/ovbrav/thermal-drone-tracker/issues).
 
 ## Who did what
