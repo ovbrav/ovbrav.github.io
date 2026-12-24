@@ -9,8 +9,8 @@ order: 1
 status: Held-out test
 headline: 71.02
 headline_label: mSA (mean state accuracy) on the Anti-UAV410 test set
-condition: Official split and toolkit, one test run, settings frozen on validation. Above every published result I found that uses the standard protocol, but from one training run: the 95% interval, 68.4 to 73.4, includes the next best published result (69.18).
-second: 43.07 mSA on CST Anti-UAV, trained only on Anti-UAV410 (comparable trackers: about 31)
+condition: Official split and toolkit, one test run, settings frozen on validation. One training run, 95% interval 68.4 to 73.4. Level with the best result I found in a paper (70.86) and below ReSeT, a public code release that scores 73.82.
+second: 43.07 mSA on CST Anti-UAV, trained only on Anti-UAV410 (GlobalTrack and SiamDT trained the same way: about 31; a larger SAM 3 model: 58.42)
 extra: Includes a C++ and ONNX Runtime CPU build whose results match Python on all 94,711 validation frames.
 alt: Thermal frame from an Anti-UAV410 test video: the tracker's small green box on a drone at the edge of a cloud.
 caption: Anti-UAV410 test video: the tracker reports ABSENT while the drone is hidden and re-acquires it when it reappears. 15 s, no sound.
@@ -32,33 +32,35 @@ parts: C++ edge build|https://github.com/ovbrav/thermal-drone-tracker/tree/main/
 | Test set | This project | Published baseline, re-scored with the official code |
 |---|---|---|
 | **Anti-UAV410 test** (120 videos) | **71.02 mSA** | SiamDT 68.19 (67.69 as retrained by the CST Anti-UAV authors) |
-| **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only |
+| **CST Anti-UAV test** (60 videos), trained only on Anti-UAV410 | **43.07 mSA** | GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only; a larger SAM 3 model trained only on Anti-UAV410 reports 58.42 |
 
 - **Uncertainty.** One training run. Resampling the test videos gives 71.02 a 95% interval of 68.4 to 73.4, which
-  includes MCATrack's 69.18, so this is higher but not clearly separated. Against SiamDT, tested video by video,
+  includes the best result I found in a paper (70.86), so the two are level. Against SiamDT, tested video by video,
   the gap is +2.83 (1.51 to 4.21).
 - **Part of the score is for saying "absent".** The metric rewards drawing no box when the drone is gone; SiamDT
   always draws one. Forced to draw a box on every frame, this tracker scores 70.17 on Anti-UAV410 and 33.41 on CST.
-  On CST that is above trackers trained on Anti-UAV410 only (about 31) but below those trained on CST (35.92 and
+  On CST that is above GlobalTrack and SiamDT trained on Anti-UAV410 only (about 31) but below those trained on CST (35.92 and
   35.84), so the lead over them comes from knowing when the drone is gone, not from locating it better.
 - Both numbers come from the official toolkits' own scoring code; the test set was run once, with
   settings frozen on validation.
-- Ahead of SiamDT on all 10 Anti-UAV410 attributes (newer trackers don't publish per-attribute results), most on occlusion (+11.5) and background clutter (+7.2).
-- A literature search (not exhaustive) found published Anti-UAV410 state accuracy up to 69.18
-  (MCATrack, ICCV 2025; also DAFTrack 69.06, DLST 68.81). One paper, SiamDFF (IEEE TMM), prints 72.1
-  on "UAV410" without stating the split or protocol, and its baselines score far below their standard
-  numbers (GlobalTrack 60.1 vs 66.4), so it isn't comparable. Claim: above every published result found
-  that uses the standard protocol (official split and toolkit), 1.84 above MCATrack's 69.18, not "state
-  of the art". mSA is the toolkit's SA, averaged over sequences.
+- Ahead of SiamDT on all 10 Anti-UAV410 attributes (not compared with the newer trackers by attribute), most on occlusion (+11.5) and background clutter (+7.2).
+- **Not the top score.** A literature search (24 December 2026, not exhaustive) found ReSeT, a public code
+  release without a paper, at 73.82; I re-scored its released files and got the same number. The best result in a
+  paper is 70.86. SiamDFF (IEEE TMM) prints 72.1 on "UAV410" without stating the split or protocol, and its
+  baselines score far below their standard numbers (GlobalTrack 60.1 vs 66.4), so it isn't comparable. mSA is
+  the toolkit's SA, averaged over sequences.
 - CST with no CST training: trained only on the Anti-UAV410 train split, the detector never saw a CST
-  frame and nothing was tuned on CST. The fairest comparison is the CST paper's own trackers trained on
-  Anti-UAV410 only (30.95 and 30.96).
+  frame and nothing was tuned on CST. The CST paper's own trackers trained on
+  Anti-UAV410 only score 30.95 and 30.96. A much larger SAM 3 model trained the same way reports 58.42.
 
 ## Compared with published trackers
 
 | Tracker | Anti-UAV410 SA | Source |
 |---|---|---|
 | **This project** | **71.02** | Official toolkit, test split, one run |
+| ReSeT (code release, no paper found) | 73.82 | Re-scored from its [released results](https://github.com/JasherSU/ReSeT); 2.80 above this project (0.12 to 5.32) |
+| Fine-tuned SAM 3 with target masks (Remote Sensing 2026) | 70.86 | [Hu et al., Remote Sensing 18(23), 4233](https://www.mdpi.com/2072-4292/18/23/4233) |
+| SAM-STIR (IEEE TGRS 2026) | 69.41 | [Abstract only](https://doi.org/10.1109/TGRS.2026.3727125) |
 | MCATrack (ICCV 2025) | 69.18 | [Zhang et al., ICCV 2025, Table 4](https://openaccess.thecvf.com/content/ICCV2025/papers/Zhang_Tracking_Tiny_Drones_against_Clutter_Large-Scale_Infrared_Benchmark_with_Motion-Centric_ICCV_2025_paper.pdf) |
 | SiamDT | 68.19 | Re-scored from its released results with the official code (67.69 as retrained by the CST Anti-UAV authors) |
 | Not compared: SiamDFF | 72.1 | Split and protocol not stated; its baselines score far below their standard numbers |
