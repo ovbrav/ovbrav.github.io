@@ -9,7 +9,7 @@ order: 1
 status: Held-out test
 headline: 71.02
 headline_label: mSA (mean state accuracy) on the Anti-UAV410 test set
-condition: Official split and toolkit, one test run, settings frozen on validation. Above every published result I found that uses the standard protocol, but from one training run: the 95% interval, 68.4 to 73.4, includes the next best (69.18).
+condition: Official split and toolkit, one test run, settings frozen on validation. Above every published result I found that uses the standard protocol, but from one training run: the 95% interval, 68.4 to 73.4, includes the next best published result (69.18).
 second: 43.07 mSA on CST Anti-UAV, trained only on Anti-UAV410 (comparable trackers: about 31)
 extra: Includes a C++ and ONNX Runtime CPU build whose results match Python on all 94,711 validation frames.
 alt: Thermal frame from an Anti-UAV410 test video: the tracker's small green box on a drone at the edge of a cloud.
