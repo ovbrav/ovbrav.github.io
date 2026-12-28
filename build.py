@@ -30,8 +30,8 @@ CSS_VERSION = "5"
 
 # Three numbers for the first screen: (value, label, card slug). Same wording as the cards.
 RESULTS = [
-    ("71.02", "mSA (mean state accuracy) on the Anti-UAV410 test set", "thermal-drone-tracker"),
-    ("43.07", "mSA on CST Anti-UAV, trained only on Anti-UAV410", "thermal-drone-tracker"),
+    ("70.74", "mSA (mean state accuracy) on the Anti-UAV410 test set, mean of three training runs", "thermal-drone-tracker"),
+    ("43.41", "mSA on CST Anti-UAV, trained only on Anti-UAV410, mean of three training runs", "thermal-drone-tracker"),
     ("0.842", "person AP50 on capture days never trained on, from sister models of the released one", "aerial-awareness"),
 ]
 
@@ -283,7 +283,7 @@ machine learning, AI security, and defense or drone work.{email_line}</p></secti
     og = make_og("index", f"{FULL_NAME}", RESULTS[0][0], RESULTS[0][1], subtitle=ROLE)
     (ROOT / "index.html").write_text(
         page(f"{FULL_NAME} · thermal tracking and agent security",
-             "71.02 mSA on Anti-UAV410, thermal search-and-rescue detection and a prompt-injection guard, each with its test protocol.",
+             "70.74 mSA on Anti-UAV410, thermal search-and-rescue detection and a prompt-injection guard, each with its test protocol.",
              body, "", og), encoding="utf-8")
 
 

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Thermal counter-drone tracker · Oliver</title>
-<meta name="description" content="71.02 mSA (mean state accuracy) on the Anti-UAV410 test set. Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-a">
+<meta name="description" content="70.74 mSA (mean state accuracy) on the Anti-UAV410 test set, mean of three training runs. Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it">
 <link rel="canonical" href="https://ovbrav.github.io/thermal-drone-tracker.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Thermal counter-drone tracker · Oliver">
-<meta property="og:description" content="71.02 mSA (mean state accuracy) on the Anti-UAV410 test set. Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it leaves view, and re-a">
+<meta property="og:description" content="70.74 mSA (mean state accuracy) on the Anti-UAV410 test set, mean of three training runs. Tracks a drone a few pixels wide in thermal video, says &quot;absent&quot; when it">
 <meta property="og:url" content="https://ovbrav.github.io/thermal-drone-tracker.html">
 <meta property="og:image" content="https://ovbrav.github.io/og/thermal-drone-tracker.png">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
 <p><span class="chip ok">Held-out test</span></p>
 <p class="linkrow"><a href="https://github.com/ovbrav/thermal-drone-tracker">Code</a> · <a href="https://huggingface.co/ovbrav/thermal-drone-tracker">Model download</a></p>
 <figure><video controls preload="none" playsinline poster="media/thermal-drone-tracker-still.webp" width="480" height="384"><source src="media/thermal-drone-tracker.mp4" type="video/mp4"></video><figcaption>Anti-UAV410 test video: the tracker reports ABSENT while the drone is hidden and re-acquires it when it reappears. 15 s, no sound.</figcaption></figure>
-<div class="stat"><b>71.02</b><span>mSA (mean state accuracy) on the Anti-UAV410 test set</span><p class="cond">Official split and toolkit, one test run, settings frozen on validation. One training run, 95% interval 68.4 to 73.4. Level with the best result I found in a paper (70.86) and below ReSeT, a public code release that scores 73.82.</p><p class="cond">43.07 mSA on CST Anti-UAV, trained only on Anti-UAV410 (GlobalTrack and SiamDT trained the same way: about 31; a larger SAM 3 model: 58.42)</p></div>
+<div class="stat"><b>70.74</b><span>mSA (mean state accuracy) on the Anti-UAV410 test set, mean of three training runs</span><p class="cond">Official split and toolkit, settings frozen on validation, one test run per training run. The three runs range from 70.28 to 71.02; the released model is the 71.02 one. Level with the best result I found in a paper (70.86) and below ReSeT, a public code release that scores 73.82.</p><p class="cond">43.41 mSA on CST Anti-UAV, trained only on Anti-UAV410 (GlobalTrack and SiamDT trained the same way: about 31; a larger SAM 3 model: 58.42)</p></div>
 <article class="prose"><h2>At a glance</h2>
 <table>
 
@@ -66,32 +66,35 @@
 <thead>
 <tr>
 <th scope="col">Test set</th>
-<th scope="col">This project</th>
+<th scope="col">This project, mean of three training runs</th>
 <th scope="col">Published baseline, re-scored with the official code</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Anti-UAV410 test</strong> (120 videos)</td>
-<td><strong>71.02 mSA</strong></td>
+<td><strong>70.74 mSA</strong> (70.28 to 71.02)</td>
 <td>SiamDT 68.19 (67.69 as retrained by the CST Anti-UAV authors)</td>
 </tr>
 <tr>
 <td><strong>CST Anti-UAV test</strong> (60 videos), trained only on Anti-UAV410</td>
-<td><strong>43.07 mSA</strong></td>
+<td><strong>43.41 mSA</strong> (42.88 to 44.28)</td>
 <td>GlobalTrack 35.92, SiamDT 35.84 trained on CST; about 31 when trained on Anti-UAV410 only; a larger SAM 3 model trained only on Anti-UAV410 reports 58.42</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>Uncertainty.</strong> One training run. Resampling the test videos gives 71.02 a 95% interval of 68.4 to 73.4, which
+<li><strong>Three training runs.</strong> The released model scores 71.02 on Anti-UAV410 and 43.07 on CST, the best of the three on
+  Anti-UAV410. Two repeats with new random seeds score 70.28 / 42.88 and 70.93 / 44.28. All three beat SiamDT when
+  compared video by video. The points below are about the released model.</li>
+<li><strong>Uncertainty over videos.</strong> Resampling the test videos gives 71.02 a 95% interval of 68.4 to 73.4, which
   includes the best result I found in a paper (70.86), so the two are level. Against SiamDT, tested video by video,
   the gap is +2.83 (1.51 to 4.21).</li>
 <li><strong>Part of the score is for saying "absent".</strong> The metric rewards drawing no box when the drone is gone; SiamDT
   always draws one. Forced to draw a box on every frame, this tracker scores 70.17 on Anti-UAV410 and 33.41 on CST.
   On CST that is above GlobalTrack and SiamDT trained on Anti-UAV410 only (about 31) but below those trained on CST (35.92 and
   35.84), so the lead over them comes from knowing when the drone is gone, not from locating it better.</li>
-<li>Both numbers come from the official toolkits' own scoring code; the test set was run once, with
+<li>All scores come from the official toolkits' own scoring code. Each training run was tested once, with
   settings frozen on validation.</li>
 <li>Ahead of SiamDT on all 10 Anti-UAV410 attributes (not compared with the newer trackers by attribute), most on occlusion (+11.5) and background clutter (+7.2).</li>
 <li><strong>Not the top score.</strong> A literature search (24 December 2026, not exhaustive) found ReSeT, a public code
@@ -115,13 +118,13 @@
 <tbody>
 <tr>
 <td><strong>This project</strong></td>
-<td><strong>71.02</strong></td>
-<td>Official toolkit, test split, one run</td>
+<td><strong>70.74</strong></td>
+<td>Official toolkit, test split, mean of three training runs (released model: 71.02)</td>
 </tr>
 <tr>
 <td>ReSeT (code release, no paper found)</td>
 <td>73.82</td>
-<td>Re-scored from its <a href="https://github.com/JasherSU/ReSeT">released results</a>; 2.80 above this project (0.12 to 5.32)</td>
+<td>Re-scored from its <a href="https://github.com/JasherSU/ReSeT">released results</a>; 2.80 above the released model (0.12 to 5.32)</td>
 </tr>
 <tr>
 <td>Fine-tuned SAM 3 with target masks (Remote Sensing 2026)</td>
