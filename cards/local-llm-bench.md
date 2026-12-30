@@ -3,7 +3,7 @@ title: Local LLM benchmark
 tagline: Which local model should I actually use? A benchmark of coding, reasoning and prompt writing on my Mac Studio.
 repo: https://github.com/ovbrav/local-llm-bench
 media: local-llm-bench
-shelf: Part of flagship 2 · Prompt-injection defense
+shelf: Supporting project
 caption: The benchmark scoring local models in the terminal. No sound.
 alt: Terminal output of the local model benchmark.
 ---

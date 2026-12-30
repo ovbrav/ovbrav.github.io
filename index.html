@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Oliver · thermal tracking and agent security</title>
-<meta name="description" content="70.74 mSA on Anti-UAV410, thermal search-and-rescue detection and a prompt-injection guard, each with its test protocol.">
+<title>Oliver · thermal tracking and search and rescue</title>
+<meta name="description" content="70.74 mSA on Anti-UAV410, and thermal search-and-rescue detection, each with its test protocol.">
 <link rel="canonical" href="https://ovbrav.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Oliver · thermal tracking and agent security">
-<meta property="og:description" content="70.74 mSA on Anti-UAV410, thermal search-and-rescue detection and a prompt-injection guard, each with its test protocol.">
+<meta property="og:title" content="Oliver · thermal tracking and search and rescue">
+<meta property="og:description" content="70.74 mSA on Anti-UAV410, and thermal search-and-rescue detection, each with its test protocol.">
 <meta property="og:url" content="https://ovbrav.github.io/">
 <meta property="og:image" content="https://ovbrav.github.io/og/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Oliver · thermal tracking and agent security">
+<meta property="og:image:alt" content="Oliver · thermal tracking and search and rescue">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -29,7 +29,7 @@
 <div class="wrap">
 <section class="hero">
 <h1>Oliver</h1>
-<p class="role">Thermal counter-drone tracking, search-and-rescue detection, and prompt-injection defense.</p>
+<p class="role">Thermal counter-drone tracking and search-and-rescue detection.</p>
 <p class="intro">I&#x27;m a community-college student. I set the goals and direct the work; AI coding agents write most of the code. Every number here links to how it was tested.</p>
 <p class="links"><a class="btn primary" href="resume.pdf">Resume (PDF)</a><a class="btn" href="mailto:obravant@icloud.com">Email</a><a class="btn" href="https://github.com/ovbrav">GitHub</a><a class="btn" href="https://huggingface.co/ovbrav">Hugging Face</a></p>
 <ul class="results" aria-label="Headline results"><li><a href="thermal-drone-tracker.html"><b>70.74</b><span>mSA (mean state accuracy) on the Anti-UAV410 test set, mean of three training runs</span><i aria-hidden="true">→</i></a></li><li><a href="thermal-drone-tracker.html"><b>43.41</b><span>mSA on CST Anti-UAV, trained only on Anti-UAV410, mean of three training runs</span><i aria-hidden="true">→</i></a></li><li><a href="aerial-awareness.html"><b>0.842</b><span>person AP50 on capture days never trained on, from sister models of the released one</span><i aria-hidden="true">→</i></a></li></ul>
@@ -45,16 +45,6 @@
 <p class="parts">Includes: <a href="https://github.com/ovbrav/thermal-drone-tracker/tree/main/cpp">C++ edge build</a> · <a href="drone-detector.html">Camera detector + live demo</a> · <a href="drone-tracker.html">Tracking console</a></p>
 </div>
 </article><article class="project">
-<a class="thumb" href="agent-injection-guard.html" tabindex="-1" aria-hidden="true"><div class="diagram" role="img" aria-label="The guard's three layers between an AI agent and its tools"><p class="diagram-ends">User request and agent</p><ol><li><b>Tool allowlist</b><span>planned from each user request; other tools are blocked</span></li><li><b>Output screener</b><span>a local model cuts injected text from tool outputs</span></li><li><b>Taint check</b><span>blocks risky actions that use values from the cut text</span></li></ol><p class="diagram-ends">Tools: email, files, web, payments</p></div></a>
-<div>
-<h3><a href="agent-injection-guard.html">Local prompt-injection guard for LLM agents</a></h3>
-<p class="summary">A layered defense designed to stop web pages, emails and files from hijacking a tool-using AI agent, tested on AgentDojo with local models only.</p>
-<p class="num"><span>Method only until the paper has been reviewed.</span></p>
-
-<p class="meta"><span class="chip caveat">Paper in preparation</span> <span class="linkrow"><a href="agent-injection-guard.html">Project page</a></span></p>
-<p class="parts">Includes: <a href="local-llm-bench.html">Local model benchmark (cost table)</a></p>
-</div>
-</article><article class="project">
 <a class="thumb" href="aerial-awareness.html" tabindex="-1" aria-hidden="true"><img src="media/aerial-awareness-poster.webp" width="960" height="540" alt="Thermal drone image with green boxes and confidence scores on detected people." loading="lazy"></a>
 <div>
 <h3><a href="aerial-awareness.html">Thermal search-and-rescue person detection</a></h3>
@@ -64,9 +54,10 @@
 <p class="meta"><span class="chip ok">Held-out test</span> <span class="linkrow"><a href="aerial-awareness.html">Project page</a> · <a href="https://github.com/ovbrav/aerial-awareness">Code</a> · <a href="https://huggingface.co/ovbrav/aerial-awareness">Model download</a></span></p>
 
 </div>
-</article></section>
+</article>
+<p class="parts">Also: <a href="local-llm-bench.html">Local LLM benchmark</a></p></section>
 <section id="how"><h2>How I work</h2><ol class="how"><li>I set the goals and direct the work.</li><li>AI coding agents write most of the code.</li><li>Each headline number comes from data held out of training, and its page says how it was tested, how to reproduce it and where it fails.</li></ol></section>
-<section id="method"><h2>How I measure</h2><ul class="principles"><li><b>Held-out tests.</b> Every headline number is on data that was never used for training or for choosing settings. Where a test was less than blind, the page says so.</li><li><b>Adaptive attacks.</b> A defense is only tested once someone tries to beat it on purpose, so the injection guard is attacked with attacks written against it.</li><li><b>Failure analysis.</b> Each project page lists what the model gets wrong, with numbers, not only what it gets right.</li><li><b>License honesty.</b> Ultralytics YOLO is AGPL-3.0 and several datasets are research-only. The pages say what that means for reuse.</li><li><b>Local first.</b> Training, benchmarks and the agents&#x27; language models run on my own Mac Studio, not paid cloud GPUs.</li></ul></section>
+<section id="method"><h2>How I measure</h2><ul class="principles"><li><b>Held-out tests.</b> Every headline number is on data that was never used for training or for choosing settings. Where a test was less than blind, the page says so.</li><li><b>Failure analysis.</b> Each project page lists what the model gets wrong, with numbers, not only what it gets right.</li><li><b>License honesty.</b> Ultralytics YOLO is AGPL-3.0 and several datasets are research-only. The pages say what that means for reuse.</li><li><b>Local first.</b> Training and benchmarks run on my own Mac Studio, not paid cloud GPUs.</li></ul></section>
 <section id="writing"><h2>Writing</h2><article class="writing"><h3><a href="https://github.com/ovbrav/drone-surveillance-law-brief">Drone surveillance law in the US: a brief for builders of aerial AI</a></h3><p>Whether a police drone over your backyard is a search: the flyover cases, newer digital-privacy rulings, FAA rules and state laws, and what they mean for people building aerial AI.</p></article></section>
 <section id="about"><h2>About</h2>
 <p>I'm a community-college student in the US, building machine-learning projects on my own Mac Studio. I'm looking for internships in
@@ -76,7 +67,7 @@ machine learning, AI security, and defense or drone work. Email me at <a href="m
 <footer><div class="wrap">
 <p>Directed by Oliver; built with AI coding agents. Each number links to the test behind it.</p>
 <p class="foot-links"><a href="mailto:obravant@icloud.com">obravant@icloud.com</a> · <a href="https://github.com/ovbrav">GitHub</a> · <a href="https://huggingface.co/ovbrav">Hugging Face</a> · <a href="resume.pdf">Resume</a> · <a href="https://github.com/ovbrav/ovbrav.github.io">Site source</a></p>
-<p class="small">Last updated December 26, 2026. No cookies or trackers.</p>
+<p class="small">Last updated December 30, 2026. No cookies or trackers.</p>
 </div></footer>
 </body>
 </html>

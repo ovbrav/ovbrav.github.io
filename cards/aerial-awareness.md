@@ -4,7 +4,7 @@ tagline: Finds people in thermal drone video, turns detections into alarms tied 
 repo: https://github.com/ovbrav/aerial-awareness
 model: https://huggingface.co/ovbrav/aerial-awareness
 media: aerial-awareness
-shelf: Flagship 3 · Thermal search and rescue
+shelf: Flagship 2 · Thermal search and rescue
 order: 3
 status: Held-out test
 headline: 0.842

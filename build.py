@@ -23,7 +23,7 @@ EMAIL = "obravant@icloud.com"  # shown in the hero, About and footer
 RESUME = "resume.pdf"  # in the repo root
 GITHUB = "https://github.com/ovbrav"
 HUGGINGFACE = "https://huggingface.co/ovbrav"
-ROLE = "Thermal counter-drone tracking, search-and-rescue detection, and prompt-injection defense."
+ROLE = "Thermal counter-drone tracking and search-and-rescue detection."
 INTRO = ("I'm a community-college student. I set the goals and direct the work; AI coding agents write "
          "most of the code. Every number here links to how it was tested.")
 CSS_VERSION = "5"
@@ -43,10 +43,9 @@ HOW_I_WORK = [
 
 PRINCIPLES = [
     ("Held-out tests", "Every headline number is on data that was never used for training or for choosing settings. Where a test was less than blind, the page says so."),
-    ("Adaptive attacks", "A defense is only tested once someone tries to beat it on purpose, so the injection guard is attacked with attacks written against it."),
     ("Failure analysis", "Each project page lists what the model gets wrong, with numbers, not only what it gets right."),
     ("License honesty", "Ultralytics YOLO is AGPL-3.0 and several datasets are research-only. The pages say what that means for reuse."),
-    ("Local first", "Training, benchmarks and the agents' language models run on my own Mac Studio, not paid cloud GPUs."),
+    ("Local first", "Training and benchmarks run on my own Mac Studio, not paid cloud GPUs."),
 ]
 
 WRITING = [
@@ -153,18 +152,7 @@ def media_figure(meta):
         w, h = Image.open(still).size
         return (f'<figure><img src="media/{slug}-still.webp" width="{w}" height="{h}" alt="{esc(meta.get("alt", ""))}">'
                 f'{caption}</figure>')
-    if slug == "agent-injection-guard":
-        return f'<figure>{guard_diagram()}</figure>'
     return ""
-
-
-def guard_diagram():
-    steps = [("Tool allowlist", "planned from each user request; other tools are blocked"),
-             ("Output screener", "a local model cuts injected text from tool outputs"),
-             ("Taint check", "blocks risky actions that use values from the cut text")]
-    rows = "".join(f'<li><b>{esc(t)}</b><span>{esc(d)}</span></li>' for t, d in steps)
-    return (f'<div class="diagram" role="img" aria-label="The guard\'s three layers between an AI agent and its tools">'
-            f'<p class="diagram-ends">User request and agent</p><ol>{rows}</ol><p class="diagram-ends">Tools: email, files, web, payments</p></div>')
 
 
 def poster(meta, eager=False):
@@ -174,8 +162,6 @@ def poster(meta, eager=False):
         w, h = Image.open(f).size
         load = 'fetchpriority="high"' if eager else 'loading="lazy"'
         return f'<img src="media/{slug}-poster.webp" width="{w}" height="{h}" alt="{esc(meta.get("alt", ""))}" {load}>'
-    if slug == "agent-injection-guard":
-        return guard_diagram()
     return ""
 
 
@@ -272,7 +258,8 @@ def build_index(cards):
 <p class="links">{contact_links()}</p>
 <ul class="results" aria-label="Headline results">{results}</ul>
 </section>
-<section id="projects"><h2>Projects</h2>{projects}</section>
+<section id="projects"><h2>Projects</h2>{projects}
+<p class="parts">Also: <a href="local-llm-bench.html">Local LLM benchmark</a></p></section>
 <section id="how"><h2>How I work</h2><ol class="how">{how}</ol></section>
 <section id="method"><h2>How I measure</h2><ul class="principles">{principles}</ul></section>
 <section id="writing"><h2>Writing</h2>{writing}</section>
@@ -282,8 +269,8 @@ machine learning, AI security, and defense or drone work.{email_line}</p></secti
 </div>"""
     og = make_og("index", f"{FULL_NAME}", RESULTS[0][0], RESULTS[0][1], subtitle=ROLE)
     (ROOT / "index.html").write_text(
-        page(f"{FULL_NAME} · thermal tracking and agent security",
-             "70.74 mSA on Anti-UAV410, thermal search-and-rescue detection and a prompt-injection guard, each with its test protocol.",
+        page(f"{FULL_NAME} · thermal tracking and search and rescue",
+             "70.74 mSA on Anti-UAV410, and thermal search-and-rescue detection, each with its test protocol.",
              body, "", og), encoding="utf-8")
 
 
